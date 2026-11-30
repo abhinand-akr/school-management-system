@@ -1,0 +1,1774 @@
+:root {
+  --ui-page: #0d151a;
+  --ui-surface: #131f25;
+  --ui-surface-raised: #19282e;
+  --ui-border: #2a3b40;
+  --ui-text: #edf4f1;
+  --ui-muted: #a6b7b3;
+  --ui-accent: #93c5fd;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--ui-page);
+}
+
+body {
+  color: var(--ui-text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) {
+  font-family: inherit;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) h1 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) h2 {
+  line-height: 1.3;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) :is(
+  .nav-item,
+  .admin-nav-item,
+  .teacher-nav-item,
+  .staff-nav-item,
+  .parent-nav button,
+  .principal-sidebar nav button
+) {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) :is(
+  .stat-card strong,
+  .admin-stat-card strong,
+  .teacher-stat-card strong,
+  .staff-stat-card strong,
+  .principal-stat strong,
+  .parent-stat strong
+) {
+  font-variant-numeric: tabular-nums;
+}
+
+:is(
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) :is(th, td) {
+  font-size: max(12px, 1em);
+  line-height: 1.5;
+}
+
+:is(
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) :is(input, select, textarea) {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #b3c4ff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgb(130 153 255 / 20%);
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) button {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border: 1px solid #546da9;
+  border-radius: 8px;
+  background: #17243a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.mobile-signout {
+  display: none;
+}
+
+.parent-topbar-actions,
+.principal-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-mobile-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.mobile-signout {
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--ui-border);
+  border-radius: 9px;
+  background: var(--ui-surface-raised);
+  color: var(--ui-text);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.staff-topbar-logout,
+.admin-mobile-logout {
+  cursor: pointer;
+}
+
+.student-app-shell .main-content,
+.app-shell .main-content {
+  width: min(100%, 1600px);
+  margin-inline: auto;
+}
+
+/* Shared visual language across role workspaces */
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal,
+  .login,
+  .ai-assistant-page,
+  .student-fees-page,
+  .student-certificates-page
+) {
+  --ui-page: #0d151a;
+  --ui-surface: #131f25;
+  --ui-surface-raised: #19282e;
+  --ui-border: #2a3b40;
+  --ui-text: #edf4f1;
+  --ui-muted: #a6b7b3;
+  --ui-accent: #93c5fd;
+  color: var(--ui-text);
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal,
+  .login
+) {
+  background: var(--ui-page) !important;
+}
+
+:is(.sidebar, .admin-sidebar, .teacher-sidebar, .staff-sidebar, .principal-sidebar, .parent-sidebar) {
+  background: #101b20 !important;
+  border-color: #26373c !important;
+}
+
+:is(.topbar, .admin-topbar, .teacher-topbar, .staff-topbar, .principal-topbar, .parent-topbar) {
+  background: rgb(17 28 33 / 94%) !important;
+  border-color: #26373c !important;
+  color: var(--ui-text) !important;
+  backdrop-filter: blur(16px);
+}
+
+:is(
+  .content-card,
+  .profile-overview-card,
+  .stats-panel,
+  .stat-card,
+  .assignment-card,
+  .attendance-panel,
+  .timetable-panel,
+  .materials-panel,
+  .results-panel,
+  .admin-card,
+  .admin-stat-card,
+  .admin-panel,
+  .admin-table-wrap,
+  .admin-form-card,
+  .teacher-panel,
+  .teacher-stat-card,
+  .teacher-submission-card,
+  .teacher-subject-card,
+  .teacher-table-wrap,
+  .teacher-page-panel,
+  .staff-panel,
+  .staff-stat-card,
+  .staff-table-wrap,
+  .principal-card,
+  .principal-stat,
+  .parent-panel,
+  .parent-stat,
+  .student-fees-card,
+  .student-fees-panel,
+  .student-fees-stat,
+  .student-certificates-panel,
+  .student-certificate-card,
+  .ai-chat-window,
+  .login-form-wrap
+) {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface) !important;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 12%) !important;
+}
+
+:is(
+  .nav-item-active,
+  .admin-nav-active,
+  .teacher-navigation .active,
+  .teacher-nav-active,
+  .staff-nav-item.active,
+  .principal-sidebar nav button.active,
+  .parent-nav button.active
+) {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: #b6c8e7 !important;
+  box-shadow: inset 3px 0 0 #7996c7;
+}
+
+:is(
+  .nav-item-active svg,
+  .admin-nav-active svg,
+  .teacher-navigation .active svg,
+  .teacher-nav-active svg,
+  .staff-nav-item.active svg,
+  .principal-sidebar nav button.active svg,
+  .parent-nav button.active svg,
+  .section-title-icon,
+  .stat-icon,
+  .teacher-stat-icon,
+  .staff-stat-icon,
+  .principal-stat > span,
+  .parent-stat > span,
+  .material-icon,
+  .result-icon,
+  .ai-assistant-heading-icon,
+  .student-certificates-summary-icon,
+  .student-certificate-icon
+) {
+  color: var(--ui-accent) !important;
+}
+
+:is(
+  .primary-button,
+  .login-submit,
+  .inline-submit-button,
+  .primary-link-button,
+  .admin-primary-button,
+  .teacher-primary-button,
+  .staff-primary-button,
+  .principal-notice-form button,
+  .parent-primary-button,
+  .ai-composer button,
+  .student-certificate-download,
+  .student-fees-button-primary
+) {
+  border-color: #264375 !important;
+  background: #264375 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgb(20 95 76 / 20%);
+}
+
+:is(
+  .primary-button,
+  .login-submit,
+  .inline-submit-button,
+  .primary-link-button,
+  .admin-primary-button,
+  .teacher-primary-button,
+  .staff-primary-button,
+  .principal-notice-form button,
+  .parent-primary-button,
+  .ai-composer button,
+  .student-certificate-download,
+  .student-fees-button-primary
+):hover:not(:disabled) {
+  border-color: #32538d !important;
+  background: #32538d !important;
+  transform: translateY(-1px);
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal,
+  .login,
+  .ai-assistant-page,
+  .student-fees-page,
+  .student-certificates-page
+) :is(input, select, textarea) {
+  border-color: #35474c !important;
+  background-color: #0f191e !important;
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal,
+  .login,
+  .ai-assistant-page,
+  .student-fees-page,
+  .student-certificates-page
+) :is(input, select, textarea)::placeholder {
+  color: #94a7a3 !important;
+  opacity: 1;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal,
+  .login,
+  .ai-assistant-page,
+  .student-fees-page,
+  .student-certificates-page
+) :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #93c5fd !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgb(139 209 187 / 19%) !important;
+}
+
+/* Login keeps the brand's split layout, with clearer contrast and calmer accents. */
+.login-decoration {
+  background: #142a30 !important;
+}
+
+.login-form-side {
+  background: #0d151a !important;
+}
+
+.login-form-wrap {
+  width: min(100%, 430px) !important;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid #2a3b40;
+  border-radius: 18px;
+}
+
+.login-hero h1 {
+  max-width: none;
+  font-size: clamp(34px, 4vw, 52px);
+  letter-spacing: -1.6px;
+}
+
+.login-hero h1 span,
+.hero-kicker,
+.login-link-button {
+  color: #9ab2db !important;
+}
+
+.hero-kicker-dot {
+  display: none;
+}
+
+.login-feature {
+  border-color: #343e50;
+  background: #1b3437;
+  box-shadow: none;
+}
+
+.login-feature-icon,
+.brand-logo {
+  background: #24324b !important;
+  color: #a5bbe1 !important;
+  box-shadow: none;
+}
+
+.login-security-note {
+  border-color: #2a3b40;
+  color: #a6b7b3 !important;
+}
+
+.login :is(.login-heading h2, .login-form-wrap h2, .login-form-wrap strong) {
+  color: #edf4f1 !important;
+}
+
+.login :is(.login-heading p, .login-form-wrap p, .login-help) {
+  color: #a6b7b3 !important;
+}
+
+.login .login-form-wrap label {
+  color: #c7d5d1 !important;
+}
+
+.login .input-wrap {
+  border-color: #35474c !important;
+  background: #0f191e !important;
+}
+
+.login .input-wrap:focus-within {
+  border-color: #7996c7 !important;
+  box-shadow: 0 0 0 3px rgb(139 209 187 / 14%) !important;
+}
+
+.login .input-wrap input {
+  background: transparent !important;
+}
+
+/* Short entrance motion gives each view hierarchy without delaying interaction. */
+@keyframes ui-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-hero {
+  animation: ui-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login-form-wrap {
+  animation: ui-enter 560ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:is(
+  .main-content,
+  .admin-content,
+  .teacher-content,
+  .staff-content,
+  .parent-main-content,
+  .principal-main
+) > * {
+  animation: ui-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:is(
+  .content-card,
+  .admin-card,
+  .teacher-panel,
+  .staff-panel,
+  .principal-card,
+  .parent-panel,
+  .student-certificate-card
+) {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+:is(
+  .content-card,
+  .admin-card,
+  .teacher-panel,
+  .staff-panel,
+  .principal-card,
+  .parent-panel,
+  .student-certificate-card
+):hover {
+  border-color: #3a5556 !important;
+  box-shadow: 0 16px 34px rgb(0 0 0 / 16%) !important;
+}
+
+:is(
+  .nav-item,
+  .admin-nav-item,
+  .teacher-nav-item,
+  .staff-nav-item,
+  .parent-nav button,
+  .principal-sidebar nav button,
+  .login-submit,
+  .primary-button,
+  .secondary-button
+) {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+@media (max-width: 760px) {
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-decoration {
+    min-height: auto;
+  }
+
+  .login-form-wrap {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-hero,
+  .login-form-wrap,
+  :is(
+    .main-content,
+    .admin-content,
+    .teacher-content,
+    .staff-content,
+    .parent-main-content,
+    .principal-main
+  ) > * {
+    animation: none !important;
+  }
+
+  :is(
+    .content-card,
+    .admin-card,
+    .teacher-panel,
+    .staff-panel,
+    .principal-card,
+    .parent-panel,
+    .student-certificate-card,
+    button,
+    a
+  ) {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .parent-topbar .mobile-signout,
+  .principal-topbar .mobile-signout,
+  .staff-topbar .mobile-signout {
+    display: inline-flex;
+  }
+
+  .parent-topbar-actions,
+  .principal-topbar-actions,
+  .staff-topbar-actions {
+    gap: 6px;
+  }
+
+  .staff-topbar-logout {
+    min-width: 40px;
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 680px) {
+  .admin-topbar .mobile-signout {
+    display: inline-flex;
+  }
+
+  .admin-topbar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .admin-connected {
+    display: none;
+  }
+
+  .admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .admin-sidebar-label {
+    display: none;
+  }
+
+  .admin-mobile-nav {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px 0;
+    scrollbar-width: thin;
+  }
+
+  .admin-nav-item {
+    display: flex;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: max-content;
+    min-height: 44px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .admin-sidebar-bottom {
+    display: none;
+  }
+
+  .admin-topbar-right {
+    gap: 6px;
+  }
+
+  .admin-mobile-logout {
+    min-height: 38px;
+    padding: 7px 9px;
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    background: var(--ui-surface-raised);
+    color: var(--ui-text);
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.app-shell :is(
+  .assignment-submit-form,
+  .feedback-box,
+  .timetable-item,
+  .result-item,
+  .simple-list-item
+) {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-text) !important;
+}
+
+.app-shell .profile-details-grid,
+.app-shell .profile-detail {
+  border-color: var(--ui-border) !important;
+}
+
+.app-shell .profile-detail > strong {
+  color: var(--ui-text) !important;
+}
+
+.app-shell .assignment-submit-form label,
+.app-shell .feedback-box p,
+.app-shell .feedback-box strong,
+.app-shell .timetable-item strong,
+.app-shell .result-info strong,
+.app-shell .simple-list-item strong,
+.app-shell .assignment-meta {
+  color: var(--ui-text) !important;
+}
+
+.app-shell .connected-indicator {
+  border: 1px solid #2c508e;
+  background: #1b2a35 !important;
+  color: #b6c8e7 !important;
+}
+
+.app-shell .empty-state-icon {
+  background: #1b2535 !important;
+  color: var(--ui-accent) !important;
+}
+
+.app-shell :is(
+  .assignment-submit-form textarea,
+  .assignment-cancel-button,
+  .attendance-ring-inner
+) {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-page) !important;
+  color: var(--ui-text) !important;
+}
+
+.app-shell .attendance-ring-inner {
+  box-shadow: inset 0 0 0 1px var(--ui-border) !important;
+}
+
+.app-shell .attendance-stat {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-raised);
+  color: var(--ui-muted);
+}
+
+.app-shell .attendance-stat strong,
+.app-shell .attendance-chart-summary strong {
+  color: var(--ui-text);
+}
+
+.app-shell :is(
+  .attendance-chart-label,
+  .attendance-chart-description,
+  .attendance-chart-scale
+) {
+  color: var(--ui-muted);
+}
+
+.app-shell .attendance-progress-track {
+  background: var(--ui-border);
+}
+
+.app-shell .attendance-progress-fill {
+  background: var(--ui-accent);
+}
+
+.app-shell :is(
+  .assignment-description,
+  .assignment-meta span,
+  .timetable-item span,
+  .attendance-breakdown,
+  .attendance-breakdown > div,
+  .attendance-ring-inner span,
+  .result-info span,
+  .result-marks span,
+  .simple-list-item span
+) {
+  color: var(--ui-muted) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-submission-assignment,
+  .teacher-answer-box,
+  .teacher-attendance-class-info,
+  .teacher-attendance-stats > div,
+  .teacher-timetable-row,
+  .teacher-exam-row,
+  .teacher-assignment-row,
+  .teacher-regularization-card,
+  .teacher-exam-score-summary,
+  .teacher-exam-mark-summary > div,
+  .teacher-leave-card,
+  .teacher-profile-card,
+  .teacher-loading,
+  .teacher-error-screen
+) {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-text) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-connected,
+  .teacher-icon-button,
+  .teacher-mobile-menu,
+  .teacher-refresh-button,
+  .teacher-exam-icon,
+  .teacher-assignment-icon,
+  .teacher-subject-icon
+) {
+  border-color: var(--ui-border) !important;
+  background: #1b2535 !important;
+  color: var(--ui-accent) !important;
+}
+
+.teacher-app-shell .teacher-stat-icon {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: var(--ui-accent) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-submitted-badge,
+  .teacher-active-badge,
+  .teacher-status-badge,
+  .teacher-exam-published,
+  .teacher-exam-pass
+) {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: #b6c8e7 !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-exam-unpublished,
+  .teacher-exam-pending,
+  .teacher-leave-status.status-pending,
+  .teacher-regularization-status.status-pending
+) {
+  border-color: #5d4d2d !important;
+  background: #352c1d !important;
+  color: #f0d293 !important;
+}
+
+.teacher-app-shell .teacher-leave-status.status-approved {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: #b6c8e7 !important;
+}
+
+.teacher-app-shell .teacher-regularization-status.status-approved {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: #b6c8e7 !important;
+}
+
+.teacher-app-shell .teacher-leave-status.status-rejected {
+  border-color: #783b49 !important;
+  background: #321d2a !important;
+  color: #fecaca !important;
+}
+
+.teacher-app-shell .teacher-regularization-status.status-rejected {
+  border-color: #783b49 !important;
+  background: #321d2a !important;
+  color: #fecaca !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-regularization-eyebrow,
+  .teacher-regularization-details dt,
+  .teacher-regularization-created
+) {
+  color: var(--ui-muted) !important;
+}
+
+.teacher-app-shell .teacher-topbar-user {
+  border-color: var(--ui-border) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-attendance-table-wrapper,
+  .teacher-table-wrapper
+) {
+  border-color: var(--ui-border) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-submission-assignment > span,
+  .teacher-submission-assignment small,
+  .teacher-answer-box > span,
+  .teacher-submission-date,
+  .teacher-timetable-row span,
+  .teacher-exam-row span,
+  .teacher-assignment-row span,
+  .teacher-assignment-row small,
+  .teacher-attendance-class-info span,
+  .teacher-attendance-stats span,
+  .teacher-attendance-actions p,
+  .teacher-exam-save-row > span,
+  .teacher-exam-score-summary span,
+  .teacher-exam-score-summary small,
+  .teacher-exam-mark-summary span,
+  .teacher-profile-fields span
+) {
+  color: var(--ui-muted) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-leave-card-top h3,
+  .teacher-leave-reason,
+  .teacher-leave-review
+) {
+  color: var(--ui-text) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-submission-assignment strong,
+  .teacher-answer-box p,
+  .teacher-subject-card strong,
+  .teacher-submission-student strong,
+  .teacher-timetable-row strong,
+  .teacher-exam-row strong,
+  .teacher-assignment-row strong,
+  .teacher-attendance-class-info strong,
+  .teacher-attendance-stats strong,
+  .teacher-attendance-table td strong,
+  .teacher-exam-table td strong,
+  .teacher-exam-marks-table td strong,
+  .teacher-exam-score-summary strong,
+  .teacher-exam-mark-summary strong,
+  .teacher-profile-fields strong
+) {
+  color: var(--ui-text) !important;
+  overflow-wrap: anywhere;
+}
+
+.teacher-app-shell :is(
+  .teacher-attendance-table tbody tr:hover,
+  .teacher-table tbody tr:hover
+) {
+  background: var(--ui-surface-raised) !important;
+}
+
+.teacher-app-shell .teacher-exam-published,
+.teacher-app-shell .teacher-exam-pass,
+.teacher-app-shell .teacher-notice {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: #b6c8e7 !important;
+}
+
+.teacher-app-shell .teacher-exam-unpublished,
+.teacher-app-shell .teacher-exam-pending {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-muted) !important;
+}
+
+.teacher-app-shell .teacher-exam-fail,
+.teacher-app-shell .teacher-error-banner {
+  border-color: #783b49 !important;
+  background: #321d2a !important;
+  color: #fecaca !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-form-group label,
+  .teacher-attendance-table td,
+  .teacher-exam-table td,
+  .teacher-exam-marks-table td
+) {
+  color: var(--ui-text) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-attendance-class-info > div + div,
+  .teacher-grade-form,
+  .teacher-exam-form-actions,
+  .teacher-exam-save-row,
+  .teacher-attendance-submit-row
+) {
+  border-color: var(--ui-border) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-attendance-status,
+  .teacher-attendance-remarks,
+  .teacher-exam-form-grid input,
+  .teacher-exam-form-grid select,
+  .teacher-exam-mark-input,
+  .teacher-exam-remarks-input,
+  .teacher-form-group input,
+  .teacher-form-group textarea
+) {
+  border-color: #35474c !important;
+  background: #0f191e !important;
+  color: var(--ui-text) !important;
+}
+
+.teacher-app-shell :is(
+  .teacher-exam-permission-note
+) {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: #b6c8e7 !important;
+}
+
+.teacher-app-shell .teacher-exam-mark-input:disabled,
+.teacher-app-shell .teacher-exam-remarks-input:disabled {
+  background: #19282e !important;
+  color: var(--ui-muted) !important;
+}
+
+.teacher-app-shell .teacher-empty-state strong,
+.teacher-app-shell .teacher-empty-state p {
+  color: var(--ui-muted) !important;
+}
+
+.teacher-app-shell .teacher-empty-state strong {
+  color: var(--ui-text) !important;
+}
+
+/* Align role-specific screens that use their own component class names. */
+html,
+body,
+#root,
+.app-shell,
+.workspace,
+.main-content,
+.admin-portal,
+.admin-main,
+.admin-content,
+.teacher-app-shell,
+.teacher-main,
+.teacher-content,
+.teacher-workspace,
+.staff-app-shell,
+.staff-main,
+.staff-content,
+.principal-portal,
+.principal-workspace,
+.principal-main,
+.parent-portal,
+.parent-workspace,
+.parent-main-content,
+.fee-management,
+.ai-assistant-page,
+.student-fees-page,
+.student-certificates-page {
+  background-color: var(--ui-page, #0d151a) !important;
+}
+
+:is(
+  .app-shell,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) {
+  --navy: #142a30;
+  --navy-light: #1b2535;
+  --blue: #93c5fd;
+  --blue-dark: #264375;
+  --blue-soft: #1b2535;
+  --text: #edf4f1;
+  --muted: #a6b7b3;
+  --border: #2a3b40;
+  --surface: #131f25;
+  --page: #0d151a;
+  --green: #93c5fd;
+  --shadow: 0 12px 30px rgb(0 0 0 / 12%);
+  --staff-bg: #0d151a;
+  --staff-surface: #131f25;
+  --staff-surface-2: #19282e;
+  --staff-border: #2a3b40;
+  --staff-text: #edf4f1;
+  --staff-muted: #a6b7b3;
+  --staff-blue: #93c5fd;
+  --staff-blue-strong: #264375;
+  --pr-bg: #0d151a;
+  --pr-side: #101b20;
+  --pr-panel: #131f25;
+  --pr-card: #19282e;
+  --pr-border: #2a3b40;
+  --pr-text: #edf4f1;
+  --pr-muted: #a6b7b3;
+  --pr-accent: #93c5fd;
+  --p-bg: #0d151a;
+  --p-side: #101b20;
+  --p-panel: #131f25;
+  --p-card: #19282e;
+  --p-border: #2a3b40;
+  --p-text: #edf4f1;
+  --p-muted: #a6b7b3;
+  --p-accent: #93c5fd;
+  --teacher-navy: #142a30;
+  --teacher-blue: #264375;
+  --teacher-text: #edf4f1;
+  --teacher-muted: #a6b7b3;
+  --teacher-border: #2a3b40;
+  --teacher-page: #0d151a;
+}
+
+:is(
+  .admin-portal,
+  .fee-management,
+  .student-fees-page,
+  .student-certificates-page,
+  .ai-assistant-page
+) {
+  --fee-primary: #264375;
+  --fee-primary-hover: #32538d;
+  --fee-text: #edf4f1;
+  --fee-muted: #a6b7b3;
+  --fee-border: #2a3b40;
+  --fee-surface: #131f25;
+  --fee-background: #0d151a;
+  --sf-primary: #264375;
+  --sf-primary-dark: #32538d;
+  --sf-text: #edf4f1;
+  --sf-muted: #a6b7b3;
+  --sf-border: #2a3b40;
+  --sf-surface: #131f25;
+  --sf-background: #0d151a;
+  --ai-bg: #0d151a;
+  --ai-panel: #131f25;
+  --ai-card: #19282e;
+  --ai-border: #2a3b40;
+  --ai-text: #edf4f1;
+  --ai-muted: #a6b7b3;
+  --ai-accent: #93c5fd;
+  --certificate-bg: #0d151a;
+  --certificate-panel: #131f25;
+  --certificate-card: #19282e;
+  --certificate-border: #2a3b40;
+  --certificate-text: #edf4f1;
+  --certificate-muted: #a6b7b3;
+  --certificate-accent: #93c5fd;
+}
+
+.fee-management,
+.student-fees-page,
+.student-certificates-page,
+.ai-assistant-page {
+  color: var(--ui-text) !important;
+}
+
+.fee-management .fee-form-grid > label {
+  color: #c7d5d1 !important;
+}
+
+:is(
+  .fee-page-heading h1,
+  .student-fees-header h1,
+  .student-certificates-page h1,
+  .ai-assistant-header h1
+) {
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .fee-page-heading p:not(.fee-eyebrow),
+  .student-fees-subtitle,
+  .student-certificates-page p,
+  .ai-assistant-header p
+) {
+  color: var(--ui-muted) !important;
+}
+
+:is(
+  .fee-eyebrow,
+  .student-fees-eyebrow,
+  .student-certificates-eyebrow,
+  .ai-assistant-eyebrow
+) {
+  color: var(--ui-accent) !important;
+}
+
+:is(
+  .fee-summary-card,
+  .fee-panel,
+  .fee-table-wrap,
+  .fee-payment-modal,
+  .student-fees-stat,
+  .student-fees-card,
+  .student-fees-panel,
+  .student-fees-receipt-modal,
+  .student-certificates-summary,
+  .student-certificates-panel,
+  .student-certificate-card,
+  .ai-chat-window,
+  .ai-composer
+) {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+}
+
+.ai-chat-window {
+  background: var(--ui-page) !important;
+}
+
+:is(
+  .fee-summary-card strong,
+  .student-fees-stat strong,
+  .student-fees-card strong,
+  .student-fees-panel strong,
+  .student-certificates-summary strong,
+  .student-certificate-card strong,
+  .ai-message-content p,
+  .ai-chat-empty strong
+) {
+  color: var(--ui-text) !important;
+}
+
+.student-certificates-page .student-certificate-type {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: var(--ui-accent) !important;
+}
+
+.student-certificates-page .student-certificate-details > div > span,
+.student-certificates-page .student-certificates-summary-note {
+  color: var(--ui-muted) !important;
+}
+
+.student-certificates-page .student-certificate-details > div > strong:first-child {
+  color: var(--ui-accent) !important;
+}
+
+:is(
+  .fee-primary-button,
+  .fee-small-button,
+  .student-fees-button-primary,
+  .student-certificate-download,
+  .ai-composer button
+) {
+  border-color: #264375 !important;
+  background: #264375 !important;
+  color: #fff !important;
+}
+
+:is(
+  .fee-secondary-button,
+  .fee-small-button.fee-small-secondary,
+  .student-fees-button-secondary,
+  .student-certificates-refresh,
+  .ai-clear-button,
+  .ai-suggestions button
+) {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .fee-primary-button,
+  .fee-small-button,
+  .student-fees-button,
+  .student-certificate-download,
+  .student-certificates-refresh,
+  .ai-clear-button,
+  .ai-composer button,
+  .ai-suggestions button
+):hover:not(:disabled) {
+  border-color: #32538d !important;
+}
+
+:is(
+  .fee-summary-icon,
+  .student-fees-stat-icon,
+  .student-certificates-summary-icon,
+  .student-certificate-icon,
+  .ai-assistant-heading-icon,
+  .ai-message-avatar
+) {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: var(--ui-accent) !important;
+}
+
+:is(
+  .student-fees-list,
+  .student-fees-payment,
+  .student-fees-history,
+  .ai-chat-window
+) {
+  border-color: var(--ui-border) !important;
+}
+
+:is(.fee-management, .student-fees-page) table {
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+}
+
+:is(.fee-management, .student-fees-page) th {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-muted) !important;
+}
+
+:is(.fee-management, .student-fees-page) td {
+  border-color: var(--ui-border) !important;
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .student-fees-page,
+  .fee-management,
+  .student-certificates-page,
+  .ai-assistant-page
+) :is(input, select, textarea) {
+  border-color: #35474c !important;
+  background: #0f191e !important;
+  color: var(--ui-text) !important;
+}
+
+.admin-system-panel {
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .admin-system-stat-card,
+  .admin-system-card,
+  .admin-system-notice-list article,
+  .admin-system-shortcuts button,
+  .admin-system-link,
+  .admin-system-table-wrap
+) {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
+}
+
+.admin-system-stat-icon,
+.admin-system-stat-icon.violet,
+.admin-system-stat-icon.green,
+.admin-system-stat-icon.amber {
+  background: #1b2535 !important;
+  color: var(--ui-accent) !important;
+}
+
+:is(
+  .admin-system-heading h1,
+  .admin-system-card-heading h2,
+  .admin-system-stat-card > strong,
+  .admin-system-money-summary strong,
+  .admin-system-shortcuts button strong,
+  .admin-system-filter-row > div:first-child strong,
+  .admin-system-table td strong,
+  .admin-system-empty strong,
+  .admin-page-heading h1,
+  .admin-card-heading h2,
+  .teacher-page-heading h1,
+  .teacher-panel-heading h2,
+  .staff-page-heading h1,
+  .staff-panel h2,
+  .principal-heading h1,
+  .principal-card-heading h2,
+  .parent-page-heading h1,
+  .parent-panel-heading h2
+) {
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .admin-system-eyebrow,
+  .admin-system-card-heading,
+  .admin-eyebrow,
+  .teacher-eyebrow,
+  .staff-eyebrow,
+  .principal-heading p,
+  .parent-eyebrow
+) {
+  color: var(--ui-accent) !important;
+}
+
+:is(
+  .admin-system-heading p:last-child,
+  .admin-system-card-heading p,
+  .admin-system-stat-label,
+  .admin-system-money-summary span,
+  .admin-system-table td,
+  .admin-system-table td small,
+  .admin-page-heading p:not(.admin-eyebrow),
+  .admin-card-heading p,
+  .admin-stat-card > span,
+  .teacher-page-heading p:not(.teacher-eyebrow),
+  .teacher-panel-heading p,
+  .staff-page-heading p:last-child,
+  .parent-page-heading p
+) {
+  color: var(--ui-muted) !important;
+}
+
+:is(
+  .admin-system-primary,
+  .admin-system-link,
+  .admin-submit-button,
+  .admin-publish-button,
+  .teacher-primary-button,
+  .teacher-submit-button,
+  .staff-primary-button,
+  .staff-submit-button,
+  .principal-notice-form button,
+  .parent-primary-button
+) {
+  border-color: #264375 !important;
+  background: #264375 !important;
+  color: #fff !important;
+}
+
+:is(
+  .admin-system-secondary,
+  .admin-secondary-action,
+  .admin-system-primary,
+  .admin-system-link,
+  .admin-access-note,
+  .admin-stat-card,
+  .admin-card,
+  .admin-table-wrap,
+  .admin-form-card,
+  .teacher-panel,
+  .teacher-stat-card,
+  .teacher-submission-card,
+  .teacher-subject-card,
+  .teacher-table-wrap,
+  .teacher-page-panel,
+  .staff-panel,
+  .staff-stat-card,
+  .staff-table-wrap,
+  .principal-card,
+  .principal-stat,
+  .parent-panel,
+  .parent-stat,
+  .parent-profile-details > div,
+  .parent-fee-card,
+  .parent-timetable-day,
+  .student-fees-card,
+  .student-fees-panel,
+  .student-fees-stat,
+  .student-fees-receipt-modal,
+  .student-certificates-panel,
+  .student-certificate-card,
+  .admin-system-stat-card,
+  .admin-system-card
+) {
+  border-color: var(--ui-border) !important;
+  border-radius: 14px;
+}
+
+.admin-secondary-action {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-text) !important;
+}
+
+.admin-portal,
+.admin-main,
+.admin-content,
+.teacher-app-shell,
+.teacher-main,
+.staff-app-shell,
+.staff-main,
+.principal-portal,
+.principal-main,
+.parent-portal,
+.parent-main-content {
+  color: var(--ui-text) !important;
+}
+
+.admin-access-note,
+.admin-exam-meta span {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-muted) !important;
+}
+
+.admin-field label {
+  color: #c7d5d1 !important;
+}
+
+.admin-results-heading {
+  border-color: var(--ui-border) !important;
+}
+
+.admin-results-heading p,
+.admin-stat-card > span {
+  color: var(--ui-muted) !important;
+}
+
+.admin-stat-card > strong {
+  color: var(--ui-text) !important;
+}
+
+.admin-portal :is(.admin-stat-card, .admin-card) {
+  color: var(--ui-text) !important;
+}
+
+.admin-results-heading,
+.admin-results-heading h3 {
+  color: var(--ui-text) !important;
+}
+
+.admin-alert-error {
+  border-color: #783b49 !important;
+  background: #321d2a !important;
+  color: #fecaca !important;
+}
+
+.admin-alert-success {
+  border-color: #273a5b !important;
+  background: #141e2f !important;
+  color: #bfdbfe !important;
+}
+
+.admin-status-pill.is-published {
+  background: #172337 !important;
+  color: #8cace4 !important;
+}
+
+.admin-status-pill.is-unpublished {
+  background: #3a3020 !important;
+  color: #f3cf83 !important;
+}
+
+.admin-status-pill.is-rejected {
+  background: #321d2a !important;
+  color: #fecaca !important;
+}
+
+.admin-stat-icon,
+.admin-stat-icon:is(.admin-stat-blue, .admin-stat-green, .admin-stat-amber),
+.admin-card-heading-icon {
+  border-color: #31405a !important;
+  background: #1b2535 !important;
+  color: var(--ui-accent) !important;
+}
+
+:is(
+  .admin-table-wrap,
+  .teacher-table-wrapper,
+  .teacher-table-wrap,
+  .staff-table-wrap,
+  .principal-table-wrap,
+  .parent-results-table-wrap,
+  .admin-system-table-wrap
+) table {
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .admin-results-table,
+  .teacher-table,
+  .teacher-results-table,
+  .staff-table,
+  .principal-table,
+  .parent-results-table,
+  .admin-system-table
+) :is(th, td) {
+  border-color: var(--ui-border) !important;
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .admin-results-table,
+  .teacher-table,
+  .teacher-results-table,
+  .staff-table,
+  .principal-table,
+  .parent-results-table,
+  .admin-system-table
+) th {
+  background: var(--ui-surface-raised) !important;
+  color: var(--ui-muted) !important;
+}
+
+:is(
+  .admin-system-panel,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) :is(input, select, textarea) {
+  border-color: #35474c !important;
+  border-radius: 9px;
+  background: #0f191e !important;
+  color: var(--ui-text) !important;
+}
+
+:is(
+  .admin-system-panel,
+  .admin-portal,
+  .teacher-app-shell,
+  .staff-app-shell,
+  .principal-portal,
+  .parent-portal
+) :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ui-accent) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgb(139 209 187 / 19%) !important;
+}
+
+
+/* Login page: restore a clean, standard light sign-in screen. */
+.login {
+  min-height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: minmax(350px, 1fr) minmax(410px, 0.9fr) !important;
+  background: #ffffff !important;
+  color: #182d4e !important;
+  --ui-page: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-surface-raised: #f4f7fc;
+  --ui-border: #e2e8f0;
+  --ui-text: #182d4e;
+  --ui-muted: #718096;
+  --ui-accent: #3379ea;
+}
+.login-decoration {
+  background:
+    radial-gradient(circle at 72% 34%, rgba(69, 140, 236, 0.24), transparent 30%),
+    radial-gradient(circle at 20% 86%, rgba(81, 134, 218, 0.16), transparent 32%),
+    linear-gradient(145deg, #142f53 0%, #102743 70%, #102440 100%) !important;
+  color: #ffffff !important;
+}
+.login-form-side {
+  display: grid !important;
+  place-items: center !important;
+  background: #f7f9fc !important;
+  color: #182d4e !important;
+  padding: 40px 30px !important;
+}
+.login-form-wrap {
+  width: min(100%, 390px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.login .login-heading h2,
+.login .login-form-wrap h2,
+.login .login-form-wrap strong {
+  color: #18365b !important;
+}
+.login .login-heading p,
+.login .login-form-wrap p,
+.login .login-help,
+.login .login-security-note {
+  color: #7889a3 !important;
+}
+.login .login-form-wrap label {
+  color: #3c526f !important;
+}
+.login .input-wrap {
+  border: 1px solid #dbe3ef !important;
+  background: #ffffff !important;
+  color: #718096 !important;
+}
+.login .input-wrap input {
+  background: transparent !important;
+  color: #233d60 !important;
+}
+.login .input-wrap:focus-within {
+  border-color: #75a4ed !important;
+  box-shadow: 0 0 0 3px rgba(51, 121, 234, 0.10) !important;
+}
+.login .login-link-button,
+.login .login-hero h1 span,
+.login .hero-kicker {
+  color: #a9ccff !important;
+}
+.login .login-submit {
+  border: 0 !important;
+  background: linear-gradient(105deg, #377fec, #2866cf) !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 15px rgba(44, 100, 190, 0.15) !important;
+}
+.login .login-submit:hover:not(:disabled) {
+  background: linear-gradient(105deg, #286fda, #2059b8) !important;
+}
+.login .login-feature {
+  border-color: rgba(255,255,255,.14) !important;
+  background: rgba(255,255,255,.07) !important;
+}
+.login .login-feature-icon,
+.login .brand-logo {
+  background: linear-gradient(145deg, #dcebff, #8ebdff) !important;
+  color: #205cae !important;
+}
+.login .login-security-note {
+  color: #7889a3 !important;
+}
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr !important;
+  }
+  .login-decoration {
+    min-height: auto !important;
+    padding: 22px 24px !important;
+  }
+  .login-hero {
+    margin: 30px auto !important;
+  }
+  .login-decoration-footer {
+    display: none !important;
+  }
+  .login-form-side {
+    min-height: 65vh !important;
+    padding: 36px 24px !important;
+    background: #ffffff !important;
+  }
+  .login-form-wrap {
+    width: min(100%, 430px) !important;
+  }
+}

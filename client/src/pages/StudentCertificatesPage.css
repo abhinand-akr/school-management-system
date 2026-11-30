@@ -1,0 +1,88 @@
+/* Student Certificates Page — aligned to the JSX's student-certificate-* classes. */
+.student-certificates-page {
+  --certificate-bg: #0b1020;
+  --certificate-panel: #121a2b;
+  --certificate-card: #151f33;
+  --certificate-border: #28354c;
+  --certificate-text: #eef3ff;
+  --certificate-muted: #9baac2;
+  --certificate-accent: #7c9cff;
+  color: var(--certificate-text);
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.student-certificates-page *,
+.student-certificates-page *::before,
+.student-certificates-page *::after { box-sizing: border-box; }
+
+.student-certificates-page h1 { margin: 8px 0 10px; color: var(--certificate-text); font-size: clamp(25px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.6px; }
+.student-certificates-page h2 { margin: 0; color: var(--certificate-text); font-size: 18px; }
+.student-certificates-page h3 { margin: 12px 0 8px; color: var(--certificate-text); font-size: 18px; line-height: 1.45; }
+.student-certificates-page p { color: var(--certificate-muted); font-size: 13px; line-height: 1.7; }
+.student-certificates-page button { font: inherit; }
+.student-certificates-page button:focus-visible { outline: 2px solid var(--certificate-accent); outline-offset: 3px; }
+
+.student-certificates-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
+.student-certificates-eyebrow { margin: 0 0 7px; color: var(--certificate-accent) !important; font-size: 10px !important; font-weight: 800; letter-spacing: 1.4px; }
+.student-certificates-subtitle { margin: 0; }
+.student-certificates-refresh { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 15px; border: 1px solid #34435f; border-radius: 10px; background: #19243a; color: #e6edff; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .2s, border-color .2s; }
+.student-certificates-refresh:hover:not(:disabled) { background: #22314e; border-color: #516ca7; }
+.student-certificates-refresh:disabled { opacity: .6; cursor: not-allowed; }
+
+.student-certificates-alert { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 13px 15px; border: 1px solid transparent; border-radius: 10px; font-size: 13px; line-height: 1.6; }
+.student-certificates-error { color: #fecaca; border-color: #783b49; background: #321d2a; }
+.student-certificates-success { color: #bbd1f7; border-color: #273a5b; background: #141e2f; }
+
+.student-certificates-summary { display: flex; align-items: center; gap: 15px; margin-bottom: 22px; padding: 20px 22px; border: 1px solid var(--certificate-border); border-radius: 15px; background: linear-gradient(120deg, #172641, #121a2b); }
+.student-certificates-summary-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 13px; background: #25385e; color: var(--certificate-accent); }
+.student-certificates-summary > div:nth-child(2) { display: flex; flex-direction: column; gap: 3px; }
+.student-certificates-summary > div:nth-child(2) span { color: var(--certificate-muted); font-size: 12px; }
+.student-certificates-summary > div:nth-child(2) strong { color: var(--certificate-text); font-size: 25px; }
+.student-certificates-summary-note { display: flex; align-items: center; gap: 7px; margin-left: auto; color: #a9b7ce; font-size: 11px; }
+.student-certificates-summary-note svg { color: #7d9dd3; }
+
+.student-certificates-panel { padding: 23px; border: 1px solid var(--certificate-border); border-radius: 16px; background: var(--certificate-panel); box-shadow: 0 12px 34px rgba(0,0,0,.12); }
+.student-certificates-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 22px; padding-bottom: 17px; border-bottom: 1px solid #26324a; color: var(--certificate-accent); }
+.student-certificates-panel-heading p { margin: 5px 0 0; }
+
+.student-certificates-empty { display: flex; min-height: 220px; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 30px 20px; border: 1px dashed #34435d; border-radius: 13px; background: #0e1627; text-align: center; color: #8fa4ca; }
+.student-certificates-empty strong { color: var(--certificate-text); font-size: 14px; }
+.student-certificates-empty p { max-width: 420px; margin: 0; }
+.student-certificates-spinner { width: 30px; height: 30px; border: 3px solid #273754; border-top-color: var(--certificate-accent); border-radius: 50%; animation: certificate-spin .8s linear infinite; }
+@keyframes certificate-spin { to { transform: rotate(360deg); } }
+
+.student-certificates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 18px; }
+.student-certificate-card { display: flex; min-width: 0; flex-direction: column; padding: 21px; border: 1px solid #2d3b55; border-radius: 14px; background: var(--certificate-card); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.student-certificate-card:hover { transform: translateY(-3px); border-color: #4f689d; box-shadow: 0 12px 26px rgba(0,0,0,.18); }
+.student-certificate-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.student-certificate-icon { display: grid; place-items: center; width: 47px; height: 47px; flex: 0 0 47px; border-radius: 13px; background: #25385e; color: var(--certificate-accent); }
+.student-certificate-active { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 999px; background: #172337; color: #8cace4; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.student-certificate-active > span { width: 6px; height: 6px; border-radius: 50%; background: #4779cf; }
+.student-certificate-type { align-self: flex-start; margin: 15px 0 0; padding: 6px 9px; border: 1px solid #344b75; border-radius: 7px; background: #1b2b49; color: #a9c1ff !important; font-size: 10px !important; font-weight: 800; letter-spacing: .45px; text-transform: uppercase; }
+.student-certificate-description { margin: 0 0 16px; }
+.student-certificate-details { display: grid; gap: 13px; margin: 12px 0 19px; padding: 16px 0; border-top: 1px solid #2b3850; border-bottom: 1px solid #2b3850; }
+.student-certificate-details > div { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+.student-certificate-details > div > span { color: #8292ac; font-size: 10px; font-weight: 800; letter-spacing: .45px; text-transform: uppercase; }
+.student-certificate-details > div > strong { display: flex; align-items: center; gap: 6px; color: #dce5f6; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.student-certificate-details > div:first-child strong { color: #a9c1ff; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.student-certificate-download { display: inline-flex; width: 100%; min-height: 43px; align-items: center; justify-content: center; gap: 8px; margin-top: auto; padding: 10px 13px; border: 1px solid #587de4; border-radius: 10px; background: linear-gradient(110deg, #4468cf, #5b6fe4); color: #fff; font-size: 12px; font-weight: 750; cursor: pointer; transition: filter .2s, transform .2s; }
+.student-certificate-download:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.student-certificate-download:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 760px) {
+  .student-certificates-page { padding: 20px 15px; }
+  .student-certificates-header { flex-direction: column; align-items: stretch; }
+  .student-certificates-refresh { align-self: flex-start; }
+  .student-certificates-summary { flex-wrap: wrap; padding: 16px; }
+  .student-certificates-summary-note { width: 100%; margin-left: 0; }
+  .student-certificates-panel { padding: 16px; }
+  .student-certificates-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-certificates-page *, .student-certificates-page *::before, .student-certificates-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

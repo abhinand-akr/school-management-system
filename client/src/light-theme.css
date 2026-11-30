@@ -1,0 +1,221 @@
+/* Professional UI/UX Designer Light Theme (Blue & White) */
+:root {
+  color-scheme: light;
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #ffffff;
+  --border-color: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 25px -3px rgba(37, 99, 235, 0.1), 0 4px 6px -4px rgba(37, 99, 235, 0.05);
+  --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html, body, #root {
+  min-height: 100%;
+  background: var(--bg-primary) !important;
+  color: var(--text-main) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-primary) !important;
+  color: var(--text-main) !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* Form Inputs & Controls */
+input, textarea, select {
+  background-color: #ffffff !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  transition: var(--transition);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+  outline: none !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* App Shells & Portals */
+.app-shell, .workspace, .main-content, .admin-portal, .admin-main, .admin-content,
+.teacher-app-shell, .teacher-main, .teacher-content, .teacher-workspace,
+.staff-app-shell, .staff-main, .staff-content,
+.fee-management, .student-fees-page, .student-certificates-page, .ai-assistant-page,
+.parent-portal, .parent-workspace, .parent-main-content,
+.principal-portal, .principal-workspace, .principal-main {
+  background: var(--bg-primary) !important;
+  color: var(--text-main) !important;
+}
+
+/* Sidebars with subtle depth */
+.sidebar, .admin-sidebar, .teacher-sidebar, .staff-sidebar, .parent-sidebar, .principal-sidebar {
+  background: var(--bg-sidebar) !important;
+  border-right: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Glassy Topbars */
+.topbar, .admin-topbar, .teacher-topbar, .staff-topbar, .parent-topbar, .principal-topbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color) !important;
+  color: var(--text-main) !important;
+}
+
+/* Professional Cards & Surfaces */
+.content-card, .profile-overview-card, .stats-panel, .stat-card, .assignment-card,
+.attendance-panel, .timetable-panel, .materials-panel, .results-panel,
+.attendance-detail-card, .profile-page-card, .simple-list, .timetable-full-list,
+.page-card-list > article, .admin-card, .admin-stat-card, .admin-panel, .admin-table-wrap, .admin-form-card,
+.teacher-panel, .teacher-stat-card, .teacher-submission-card, .teacher-subject-card, .teacher-table-wrap, .teacher-page-panel,
+.staff-panel, .staff-stat-card, .staff-empty,
+.fee-panel, .fee-summary-card, .fee-table-wrap, .fee-payment-modal,
+.student-fees-panel, .student-fees-card, .student-fees-stat, .student-fees-receipt-modal,
+.ai-chat-window, .ai-composer, .ai-message,
+.parent-panel, .parent-stat-card, .parent-topbar,
+.principal-panel, .principal-card, .principal-stat, .stat {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius) !important;
+  color: var(--text-main) !important;
+  box-shadow: var(--shadow-md) !important;
+  transition: var(--transition);
+}
+.content-card:hover, .admin-card:hover, .teacher-panel:hover, .principal-card:hover {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, strong {
+  color: var(--text-main) !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+p, small, span, label {
+  color: var(--text-muted);
+}
+
+/* Navigation items with pill active states */
+.nav-item, .admin-nav-item, .teacher-navigation button, .teacher-nav-item, .staff-nav-item, .parent-nav button, .principal-workspace nav button {
+  color: #475569 !important;
+  border-radius: 8px !important;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.nav-item:hover, .admin-nav-item:hover, .teacher-navigation button:hover, .staff-nav-item:hover, .parent-nav button:hover, .principal-workspace nav button:hover {
+  background: #f1f5f9 !important;
+  color: var(--primary) !important;
+}
+.nav-item-active, .admin-nav-active, .teacher-navigation .active, .teacher-nav-active, .staff-nav-item.active, .parent-nav button.active, .principal-workspace nav button.active {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--primary-border);
+}
+
+/* Professional Tables */
+table, .admin-results-table, .teacher-table, .teacher-results-table, .fee-table, .student-fees-page table, .parent-table, .principal-table, .progress-results-table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+th, .admin-results-table th, .teacher-table th, .fee-table th, .parent-table th, .principal-table th, .progress-results-table th {
+  background: #f8fafc !important;
+  color: #334155 !important;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+td, .admin-results-table td, .teacher-table td, .fee-table td, .parent-table td, .principal-table td, .progress-results-table td {
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  color: #334155 !important;
+  font-size: 14px;
+}
+tr:last-child td {
+  border-bottom: none !important;
+}
+tr:hover td {
+  background: #fcfdfe !important;
+}
+
+/* Modern Pill Buttons */
+.primary-button, .login-submit, .inline-submit-button, .primary-link-button, .admin-publish-button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+  font-weight: 500;
+  padding: 10px 18px !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: var(--transition);
+}
+.primary-button:hover, .login-submit:hover, .inline-submit-button:hover, .primary-link-button:hover, .admin-publish-button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+.primary-button:active, .login-submit:active, .admin-publish-button:active {
+  transform: translateY(0px);
+}
+
+.secondary-button, .assignment-cancel-button, .icon-link, .topbar-icon-button, .mobile-menu-button, .admin-secondary-action {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  color: #475569 !important;
+  font-weight: 500;
+  padding: 9px 16px !important;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.secondary-button:hover, .admin-secondary-action:hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: var(--text-main) !important;
+}
+
+/* Refined Alerts */
+.admin-alert-error, .principal-alert.error {
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 8px;
+  color: #991b1b !important;
+  padding: 14px 16px !important;
+}
+.admin-alert-success, .principal-alert.success {
+  background: #f0fdf4 !important;
+  border: 1px solid #bbf7d0 !important;
+  border-radius: 8px;
+  color: #166534 !important;
+  padding: 14px 16px !important;
+}

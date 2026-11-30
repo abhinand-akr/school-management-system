@@ -1,0 +1,976 @@
+/* ==========================================
+   STUDENT FEES PAGE
+========================================== */
+
+.student-fees-page {
+  --sf-primary: #2563eb;
+  --sf-primary-dark: #1d4ed8;
+  --sf-text: #172033;
+  --sf-muted: #64748b;
+  --sf-border: #e2e8f0;
+  --sf-surface: #ffffff;
+  --sf-background: #f8fafc;
+  --sf-green: #2563eb;
+  --sf-orange: #b45309;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--sf-text);
+  font-family: inherit;
+}
+
+.student-fees-page *,
+.student-fees-page *::before,
+.student-fees-page *::after {
+  box-sizing: border-box;
+}
+
+.student-fees-page button,
+.student-fees-page input,
+.student-fees-page select,
+.student-fees-page textarea {
+  font: inherit;
+}
+
+.student-fees-page button {
+  cursor: pointer;
+}
+
+.student-fees-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.student-fees-page button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.student-fees-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.student-fees-eyebrow {
+  margin: 0;
+  color: var(--sf-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.student-fees-header h1 {
+  margin: 7px 0 8px;
+  color: var(--sf-text);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.student-fees-subtitle {
+  max-width: 650px;
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.student-fees-page .student-fees-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.student-fees-page .student-fees-button-primary {
+  color: #ffffff;
+  background: var(--sf-primary);
+  border-color: var(--sf-primary);
+}
+
+.student-fees-page .student-fees-button-primary:hover:not(:disabled) {
+  background: var(--sf-primary-dark);
+  border-color: var(--sf-primary-dark);
+}
+
+.student-fees-page .student-fees-button-secondary {
+  color: #334155;
+  background: #ffffff;
+  border-color: var(--sf-border);
+}
+
+.student-fees-page .student-fees-button-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* ==========================================
+   ALERTS
+========================================== */
+
+.student-fees-page .student-fees-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.student-fees-page .student-fees-alert svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.student-fees-page .student-fees-alert span {
+  overflow-wrap: anywhere;
+}
+
+.student-fees-page .student-fees-alert-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.student-fees-page .student-fees-alert-success {
+  color: #1d4ed8;
+  background: #f0fdf4;
+  border-color: #bfdbfe;
+}
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.student-fees-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.student-fees-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 19px;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.student-fees-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-radius: 10px;
+}
+
+.student-fees-stat-green {
+  color: #2563eb;
+  background: #f0fdf4;
+}
+
+.student-fees-stat-orange {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.student-fees-stat-purple {
+  color: #7e22ce;
+  background: #faf5ff;
+}
+
+.student-fees-stat > span {
+  color: var(--sf-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.student-fees-stat > strong {
+  color: var(--sf-text);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   MAIN PANEL
+========================================== */
+
+.student-fees-page .student-fees-panel {
+  min-width: 0;
+  padding: 22px;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.student-fees-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.student-fees-panel-heading h2 {
+  margin: 0 0 6px;
+  color: var(--sf-text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.student-fees-panel-heading p {
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.student-fees-panel-heading > svg {
+  flex-shrink: 0;
+  color: var(--sf-primary);
+}
+
+/* ==========================================
+   LOADING AND EMPTY STATES
+========================================== */
+
+.student-fees-page .student-fees-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 210px;
+  padding: 28px 20px;
+  color: var(--sf-muted);
+  text-align: center;
+}
+
+.student-fees-empty > svg {
+  color: #94a3b8;
+}
+
+.student-fees-empty > strong {
+  color: var(--sf-text);
+  font-size: 14px;
+}
+
+.student-fees-empty > p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.student-fees-spinner {
+  width: 29px;
+  height: 29px;
+  border: 3px solid #dbeafe;
+  border-top-color: var(--sf-primary);
+  border-radius: 50%;
+  animation: student-fees-spin 750ms linear infinite;
+}
+
+@keyframes student-fees-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   FEE LIST
+========================================== */
+
+.student-fees-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.student-fees-card {
+  min-width: 0;
+  padding: 21px;
+  background: #ffffff;
+  border: 1px solid var(--sf-border);
+  border-radius: 12px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.student-fees-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+}
+
+.student-fees-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.student-fees-category {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--sf-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.student-fees-card-top h3 {
+  margin: 0 0 7px;
+  color: var(--sf-text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  overflow-wrap: anywhere;
+}
+
+.student-fees-card-top p {
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 11px;
+}
+
+.student-fees-description {
+  margin: 0 0 17px;
+  color: var(--sf-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.student-fees-status {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.student-fees-status-pending {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.student-fees-status-partial {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.student-fees-status-paid {
+  color: #1d4ed8;
+  background: #f0fdf4;
+  border-color: #bfdbfe;
+}
+
+.student-fees-status-overdue {
+  color: #991b1b;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.student-fees-status-cancelled {
+  color: #475569;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* ==========================================
+   FEE AMOUNTS
+========================================== */
+
+.student-fees-amount-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  padding: 18px 0;
+  border-top: 1px solid #edf1f5;
+}
+
+.student-fees-amount-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.student-fees-amount-grid span {
+  color: var(--sf-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.student-fees-amount-grid strong {
+  color: var(--sf-text);
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.student-fees-amount-grid .student-fees-paid-amount {
+  color: var(--sf-green);
+}
+
+.student-fees-amount-grid .student-fees-balance-amount {
+  color: var(--sf-orange);
+}
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
+.student-fees-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  background: #eaf0f7;
+  border-radius: 999px;
+}
+
+.student-fees-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  border-radius: inherit;
+  transition: width 300ms ease;
+}
+
+.student-fees-progress-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--sf-muted);
+  font-size: 10px;
+}
+
+/* ==========================================
+   CARD ACTIONS
+========================================== */
+
+.student-fees-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ==========================================
+   PAYMENT HISTORY
+========================================== */
+
+.student-fees-history {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sf-border);
+}
+
+.student-fees-history h4 {
+  margin: 0 0 13px;
+  color: var(--sf-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.student-fees-no-payments {
+  margin: 0;
+  padding: 15px;
+  color: var(--sf-muted);
+  background: var(--sf-background);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.student-fees-payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.student-fees-payment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.student-fees-payment:last-child {
+  border-bottom: 0;
+}
+
+.student-fees-payment-icon {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+  height: 35px;
+  color: var(--sf-green);
+  background: #f0fdf4;
+  border-radius: 9px;
+}
+
+.student-fees-payment-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.student-fees-payment-info > strong {
+  color: var(--sf-text);
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.student-fees-payment-info > span {
+  color: var(--sf-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.student-fees-payment-info > small {
+  color: var(--sf-muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.student-fees-payment-right {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.student-fees-payment-right > strong {
+  color: var(--sf-green);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.student-fees-receipt-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  color: var(--sf-primary);
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.student-fees-receipt-button:hover {
+  background: #dbeafe;
+}
+
+/* ==========================================
+   RECEIPT MODAL
+========================================== */
+
+.student-fees-page .student-fees-receipt-overlay {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.student-fees-page .student-fees-receipt-modal {
+  width: min(620px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  box-shadow: 0 24px 65px rgba(15, 23, 42, 0.2);
+}
+
+.student-fees-receipt-screen-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 19px;
+}
+
+.student-fees-print-area {
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.student-fees-receipt-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.student-fees-receipt-logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  color: #ffffff;
+  background: var(--sf-primary);
+  border-radius: 11px;
+}
+
+.student-fees-receipt-brand h2 {
+  margin: 0 0 5px;
+  color: var(--sf-text);
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.student-fees-receipt-brand p {
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 11px;
+}
+
+.student-fees-receipt-number {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.student-fees-receipt-number span {
+  color: var(--sf-muted);
+  font-size: 11px;
+}
+
+.student-fees-receipt-number strong {
+  color: var(--sf-text);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.student-fees-receipt-divider {
+  height: 1px;
+  margin: 20px 0 12px;
+  background: #e2e8f0;
+}
+
+.student-fees-receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.student-fees-receipt-row span {
+  color: var(--sf-muted);
+  font-size: 11px;
+}
+
+.student-fees-receipt-row strong {
+  max-width: 60%;
+  color: var(--sf-text);
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.student-fees-receipt-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+  padding: 17px;
+  background: #f0fdf4;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+}
+
+.student-fees-receipt-total span {
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.student-fees-receipt-total strong {
+  color: #1d4ed8;
+  font-size: 22px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.student-fees-receipt-notes {
+  margin-top: 18px;
+  padding: 13px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.student-fees-receipt-notes strong {
+  color: var(--sf-text);
+  font-size: 11px;
+}
+
+.student-fees-receipt-notes p {
+  margin: 7px 0 0;
+  color: var(--sf-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.student-fees-receipt-footer {
+  margin: 22px 0 0;
+  color: var(--sf-muted);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 1050px) {
+  .student-fees-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-fees-amount-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-fees-page .student-fees-panel {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 650px) {
+  .student-fees-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-fees-header > .student-fees-button {
+    align-self: flex-start;
+  }
+
+  .student-fees-page .student-fees-panel {
+    padding: 14px;
+  }
+
+  .student-fees-card {
+    padding: 15px;
+  }
+
+  .student-fees-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .student-fees-card-top h3 {
+    font-size: 16px;
+  }
+
+  .student-fees-amount-grid {
+    gap: 16px 12px;
+  }
+
+  .student-fees-payment {
+    align-items: flex-start;
+  }
+
+  .student-fees-payment-right {
+    align-items: flex-end;
+  }
+
+  .student-fees-page .student-fees-receipt-modal {
+    padding: 14px;
+  }
+
+  .student-fees-print-area {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 390px) {
+  .student-fees-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .student-fees-stat {
+    padding: 15px;
+  }
+
+  .student-fees-amount-grid strong {
+    font-size: 12px;
+  }
+
+  .student-fees-payment {
+    flex-wrap: wrap;
+  }
+
+  .student-fees-payment-info {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .student-fees-payment-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 47px;
+  }
+
+  .student-fees-receipt-brand h2 {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   PRINT RECEIPT
+========================================== */
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .student-fees-receipt-overlay,
+  .student-fees-receipt-overlay * {
+    visibility: visible !important;
+  }
+
+  .student-fees-page .student-fees-receipt-overlay {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    background: #ffffff;
+    backdrop-filter: none;
+  }
+
+  .student-fees-page .student-fees-receipt-modal {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .student-fees-receipt-screen-actions {
+    display: none !important;
+  }
+
+  .student-fees-print-area {
+    padding: 20px;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .student-fees-receipt-total {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .student-fees-page *,
+  .student-fees-page *::before,
+  .student-fees-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

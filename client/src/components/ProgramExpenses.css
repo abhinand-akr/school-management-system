@@ -1,0 +1,463 @@
+/* ==============================
+   PROGRAM EXPENSES PAGE
+============================== */
+
+.pe-page {
+  display: grid;
+  gap: 18px;
+  color: #E8EEF0;
+}
+
+/* HEADER */
+
+.pe-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pe-eyebrow {
+  margin: 0;
+  color: #93C5FD;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.35px;
+}
+
+.pe-heading h1 {
+  margin: 6px 0;
+  color: #F3F6F6;
+  font-size: 27px;
+}
+
+.pe-heading p:not(.pe-eyebrow) {
+  margin: 0;
+  color: #A6B5B8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* REFRESH */
+
+.pe-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid #293A40;
+  border-radius: 9px;
+  background: #1B2B34;
+  color: #DCE6E8;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pe-refresh:hover {
+  background: #263B47;
+  border-color: #60A5FA;
+  color: #93C5FD;
+}
+
+/* PANELS */
+
+.pe-panel {
+  padding: 20px;
+  border: 1px solid #293A40;
+  border-radius: 14px;
+  background: #132127;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* PANEL HEADING */
+
+.pe-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 17px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #293A40;
+}
+
+.pe-panel-heading > span {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background: #1B2B34;
+  color: #60A5FA;
+}
+
+.pe-panel-heading h2 {
+  margin: 0;
+  color: #EDF3F4;
+  font-size: 14px;
+}
+
+.pe-panel-heading p {
+  margin: 4px 0 0;
+  color: #91A4A9;
+  font-size: 10px;
+}
+
+/* FORM */
+
+.pe-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.pe-form label {
+  display: grid;
+  gap: 6px;
+  color: #A6B5B8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* INPUTS */
+
+.pe-form input,
+.pe-form select,
+.pe-form textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #293A40;
+  border-radius: 8px;
+  outline: none;
+  background: #0F191E;
+  color: #E8EEF0;
+  font: inherit;
+  font-size: 11px;
+}
+
+.pe-form input:focus,
+.pe-form select:focus,
+.pe-form textarea:focus {
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3px #60A5FA22;
+}
+
+.pe-form input::placeholder,
+.pe-form textarea::placeholder {
+  color: #81949B;
+}
+
+.pe-form select option {
+  background: #132127;
+  color: #E8EEF0;
+}
+
+/* WIDE FIELD */
+
+.pe-wide {
+  grid-column: 1 / -1;
+}
+
+/* ACTIONS */
+
+.pe-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pe-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #60A5FA;
+  color: #0B1722;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pe-actions button:hover {
+  background: #3B82F6;
+  color: #FFFFFF;
+}
+
+.pe-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.pe-actions span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #91A4A9;
+  font-size: 10px;
+}
+
+/* EXPENSE LIST */
+
+.pe-list {
+  display: grid;
+  gap: 10px;
+}
+
+/* EXPENSE CLAIM */
+
+.pe-claim {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px;
+  border: 1px solid #293A40;
+  border-radius: 11px;
+  background: #17262D;
+  transition: 0.2s ease;
+}
+
+.pe-claim:hover {
+  border-color: #405967;
+  background: #1B2B34;
+}
+
+.pe-claim-main {
+  display: flex;
+  gap: 11px;
+  min-width: 0;
+}
+
+/* CLAIM ICON */
+
+.pe-claim-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  border-radius: 10px;
+  background: #1B2B34;
+  color: #60A5FA;
+}
+
+/* CLAIM INFO */
+
+.pe-claim-info {
+  min-width: 0;
+}
+
+.pe-claim-info strong {
+  display: block;
+  color: #EDF3F4;
+  font-size: 12px;
+}
+
+.pe-claim-info > span {
+  display: block;
+  margin-top: 5px;
+  color: #91A4A9;
+  font-size: 10px;
+}
+
+.pe-claim-info p {
+  margin: 8px 0;
+  color: #BDCCCF;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.pe-claim-info small {
+  display: block;
+  color: #93C5FD;
+  font-size: 10px;
+}
+
+.pe-claim-info a {
+  display: inline-block;
+  margin-top: 7px;
+  color: #60A5FA;
+  font-size: 10px;
+}
+
+/* CLAIM SIDE */
+
+.pe-claim-side {
+  display: flex;
+  min-width: 150px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.pe-claim-side > strong {
+  color: #F0F4F4;
+  font-size: 14px;
+}
+
+/* STATUS BADGES */
+
+.pe-status {
+  padding: 5px 8px;
+  border: 1px solid #40515A;
+  border-radius: 999px;
+  background: #26343B;
+  color: #D5E0E3;
+  font-size: 9px;
+  text-transform: capitalize;
+}
+
+.pe-approved {
+  background: #172F52;
+  border-color: #315B91;
+  color: #BFDBFE;
+}
+
+.pe-rejected {
+  background: #431F2A;
+  border-color: #713747;
+  color: #FECACA;
+}
+
+.pe-reimbursed {
+  background: #1B2B34;
+  border-color: #42617A;
+  color: #93C5FD;
+}
+
+/* REVIEW BUTTONS */
+
+.pe-review-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.pe-review-buttons button,
+.pe-reimburse {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 8px;
+  border: 1px solid #42617A;
+  border-radius: 7px;
+  background: #1B2B34;
+  color: #93C5FD;
+  font-size: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pe-review-buttons button:hover,
+.pe-reimburse:hover {
+  background: #263B47;
+  border-color: #60A5FA;
+}
+
+.pe-review-buttons button:last-child {
+  border-color: #713747;
+  background: #431F2A;
+  color: #FECACA;
+}
+
+.pe-review-buttons button:last-child:hover {
+  background: #552735;
+}
+
+.pe-review-buttons button:disabled,
+.pe-reimburse:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* EMPTY STATE */
+
+.pe-empty {
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #91A4A9;
+  font-size: 11px;
+  text-align: center;
+}
+
+.pe-empty svg {
+  color: #60A5FA;
+}
+
+.pe-empty strong {
+  color: #E5EDEF;
+}
+
+.pe-empty span {
+  color: #91A4A9;
+  font-size: 10px;
+}
+
+/* ALERTS */
+
+.pe-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.pe-error {
+  border: 1px solid #713747;
+  background: #431F2A;
+  color: #FECACA;
+}
+
+.pe-success {
+  border: 1px solid #315B91;
+  background: #172F52;
+  color: #BFDBFE;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+  .pe-heading {
+    display: grid;
+  }
+
+  .pe-heading h1 {
+    font-size: 23px;
+  }
+
+  .pe-refresh {
+    justify-self: start;
+  }
+
+  .pe-form {
+    grid-template-columns: 1fr;
+  }
+
+  .pe-wide,
+  .pe-actions {
+    grid-column: auto;
+  }
+
+  .pe-claim {
+    display: grid;
+  }
+
+  .pe-claim-side {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .pe-panel {
+    padding: 14px;
+  }
+}
