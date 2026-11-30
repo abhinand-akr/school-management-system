@@ -30,6 +30,9 @@ import ProgramExpenses from "../../components/ProgramExpenses";
 import MyProfile from "../../components/MyProfile";
 import TimetableManager from "../../components/TimetableManager";
 import StudyMaterialsManager from "../../components/StudyMaterialsManager";
+import { AppShell } from "../../components/ui/AppShell";
+import { BarChartCard } from "../../components/ui/BarChartCard";
+import { DonutCard } from "../../components/ui/DonutCard";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
@@ -1954,6 +1957,23 @@ function TeacherDashboard({ token, onLogout }) {
           />
         </div>
 
+        {(() => {
+          const assignmentChartData = assignments.map((a) => ({
+            name: (a.title || "Assignment").slice(0, 12),
+            value: Number(a.totalMarks || 100),
+          }));
+          const subjectChartData = assignedSubjects.map((s) => ({
+            name: s.name,
+            value: 1,
+          }));
+          return (
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
+              <BarChartCard title="Assignments & Marks" data={assignmentChartData} height={220} />
+              <DonutCard title="Assigned Subjects" data={subjectChartData} height={220} />
+            </div>
+          );
+        })()}
+
         <div className="teacher-dashboard-grid">
           <div className="teacher-dashboard-primary">
             <section className="teacher-panel">
@@ -3382,177 +3402,63 @@ function TeacherDashboard({ token, onLogout }) {
   // ============================================
 
   return (
-    <div className="teacher-app-shell">
-      <a className="skip-link" href="#main-content">Skip to main content</a>
-      {mobileMenuOpen && (
-        <button
-          type="button"
-          className="teacher-sidebar-overlay"
-          onClick={() => setMobileMenuOpen(false)}
-          aria-label="Close navigation"
-        />
-      )}
-
-      <aside
-        className={`teacher-sidebar ${
-          mobileMenuOpen ? "teacher-sidebar-open" : ""
-        }`}
-      >
-        <div className="teacher-brand">
-          <div className="teacher-brand-logo">
-            <BookOpenCheck size={25} />
-          </div>
-
-          <div className="teacher-brand-text">
-            <strong>School Management</strong>
-            <span>Teacher Portal</span>
-          </div>
+    <AppShell
+      navigation={navigation}
+      activeTab={activeTab}
+      setActiveTab={navigateTo}
+      user={profile}
+      role="Teacher"
+      onLogout={onLogout}
+      onRefresh={() => {
+        loadDashboard();
+        loadExams();
+      }}
+      notices={dashboard?.notices || []}
+      portalName="Teacher Portal"
+    >
+      {notice && (
+        <div
+          className={
+            noticeType === "error"
+              ? "teacher-error-banner"
+              : "teacher-notice"
+          }
+          role="status"
+        >
+          {notice}
 
           <button
-            className="teacher-mobile-close"
             type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Close menu"
+            onClick={() => setNotice("")}
+            aria-label="Dismiss message"
           >
-            <X size={20} />
+            <X size={15} />
           </button>
         </div>
+      )}
 
-        <p className="teacher-sidebar-caption">WORKSPACE</p>
+      {error && (
+        <div className="teacher-error-banner" role="alert">
+          <AlertCircle size={18} />
+          {error}
 
-        <nav className="teacher-navigation">
-          {navigation.map(({ label, icon: Icon }) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => navigateTo(label)}
-              className={`teacher-nav-item ${
-                activeTab === label ? "teacher-nav-active" : ""
-              }`}
-            >
-              <Icon size={19} />
-              <span>{label}</span>
-            </button>
-          ))}
-        </nav>
-
-        <div className="teacher-sidebar-bottom">
-          <div className="teacher-sidebar-profile">
-            <div className="teacher-avatar">
-              {getInitials(profile.name)}
-            </div>
-
-            <div>
-              <strong>{profile.name || "Teacher"}</strong>
-              <span>Teacher account</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onLogout}
-              aria-label="Sign out"
-              title="Sign out"
-            >
-              <LogOut size={17} />
-            </button>
-          </div>
+          <button type="button" onClick={loadDashboard}>
+            Retry
+          </button>
         </div>
-      </aside>
+      )}
 
-      <div className="teacher-workspace">
-        <header className="teacher-topbar">
-          <div className="teacher-topbar-left">
-            <button
-              className="teacher-mobile-menu"
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation"
-            >
-              <Menu size={21} />
-            </button>
+      {pageContent}
 
-            <div className="teacher-breadcrumb">
-              <span>Teacher Portal</span>
-              <span>/</span>
-              <strong>{activeTab}</strong>
-            </div>
-          </div>
+      <footer className="teacher-footer">
+        <span>School Management System</span>
 
-          <div className="teacher-topbar-right">
-            <span className="teacher-connected">
-              <span />
-              Connected
-            </span>
-
-            <div className="teacher-topbar-user">
-              <div className="teacher-avatar">
-                {getInitials(profile.name)}
-              </div>
-
-              <div>
-                <strong>{profile.name || "Teacher"}</strong>
-                <span>{profile.email || ""}</span>
-              </div>
-            </div>
-
-            <button
-              className="teacher-icon-button"
-              type="button"
-              onClick={onLogout}
-              title="Sign out"
-              aria-label="Sign out"
-            >
-              <LogOut size={18} />
-            </button>
-          </div>
-        </header>
-
-        <main className="teacher-main" id="main-content" tabIndex={-1}>
-          {notice && (
-            <div
-              className={
-                noticeType === "error"
-                  ? "teacher-error-banner"
-                  : "teacher-notice"
-              }
-              role="status"
-            >
-              {notice}
-
-              <button
-                type="button"
-                onClick={() => setNotice("")}
-                aria-label="Dismiss message"
-              >
-                <X size={15} />
-              </button>
-            </div>
-          )}
-
-          {error && (
-            <div className="teacher-error-banner" role="alert">
-              <AlertCircle size={18} />
-              {error}
-
-              <button type="button" onClick={loadDashboard}>
-                Retry
-              </button>
-            </div>
-          )}
-
-          {pageContent}
-
-          <footer className="teacher-footer">
-            <span>School Management System</span>
-
-            <span>
-              <span className="teacher-footer-dot" />
-              Teacher workspace
-            </span>
-          </footer>
-        </main>
-      </div>
-    </div>
+        <span>
+          <span className="teacher-footer-dot" />
+          Teacher workspace
+        </span>
+      </footer>
+    </AppShell>
   );
 }
 
