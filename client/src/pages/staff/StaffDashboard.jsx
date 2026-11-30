@@ -12,6 +12,9 @@ import ProgramExpenses from "../../components/ProgramExpenses";
 import StudentRegistrationForm from "../../components/StudentRegistrationForm";
 import MyProfile from "../../components/MyProfile";
 import ClassManagementWorkspace from "../../components/ClassManagementWorkspace";
+import { AppShell } from "../../components/ui/AppShell";
+import { BarChartCard } from "../../components/ui/BarChartCard";
+import { DonutCard } from "../../components/ui/DonutCard";
 import "./StaffDashboard.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
@@ -187,7 +190,38 @@ export default function StaffDashboard({ token, role, onLogout }) {
     ] : [
       ["Students", students.length, GraduationCap], ["Teachers", teachers.length, Users], ["Certificates", certificates.length, FileBadge], ["Classes", classes.length, Building2],
     ];
-    return <><div className="staff-page-heading"><div><p className="staff-eyebrow">SCHOOL OPERATIONS</p><h1>{isHR ? "HR Overview" : "Clerk Overview"}</h1><p>{isHR ? "People, recruitment, attendance, payroll and employee requests." : "Student records, fees, certificates and daily office operations."}</p></div><button className="staff-secondary-button" onClick={() => setReload((n) => n + 1)} type="button"><RefreshCw size={16}/> Refresh</button></div><div className="staff-stats-grid">{metrics.map(([label,value,Icon])=><article className="staff-stat-card" key={label}><span className="staff-stat-icon"><Icon size={20}/></span><span>{label}</span><strong>{value}</strong></article>)}</div><section className="staff-panel"><h2>Quick actions</h2><div className="staff-quick-actions">{navigation.filter(([label])=>label!=="Overview").slice(0,6).map(([label,Icon])=><button key={label} type="button" onClick={()=>setActiveTab(label)}><Icon size={19}/>{label}</button>)}</div></section></>;
+    const chartData = isHR ? [
+      { name: "Teachers", value: teachers.length },
+      { name: "Staff", value: people.length },
+      { name: "Vacancies", value: jobs.filter((j) => j.status === "published").length },
+    ] : [
+      { name: "Students", value: students.length },
+      { name: "Teachers", value: teachers.length },
+      { name: "Classes", value: classes.length },
+    ];
+    const donutData = isHR ? [
+      { name: "Pending Leave", value: leaves.filter((l) => l.status === "pending").length },
+      { name: "Pending Expenses", value: expenses.filter((item) => item.status === "submitted").length },
+    ] : [
+      { name: "Certificates", value: certificates.length },
+      { name: "Classes", value: classes.length },
+    ];
+    return <>
+      <div className="staff-page-heading">
+        <div>
+          <p className="staff-eyebrow">SCHOOL OPERATIONS</p>
+          <h1>{isHR ? "HR Overview" : "Clerk Overview"}</h1>
+          <p>{isHR ? "People, recruitment, attendance, payroll and employee requests." : "Student records, fees, certificates and daily office operations."}</p>
+        </div>
+        <button className="staff-secondary-button" onClick={() => setReload((n) => n + 1)} type="button"><RefreshCw size={16}/> Refresh</button>
+      </div>
+      <div className="staff-stats-grid">{metrics.map(([label,value,Icon])=><article className="staff-stat-card" key={label}><span className="staff-stat-icon"><Icon size={20}/></span><span>{label}</span><strong>{value}</strong></article>)}</div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginTop: 24, marginBottom: 24 }}>
+        <BarChartCard title={isHR ? "Staff Overview" : "Students & Classes"} data={chartData} height={220} />
+        <DonutCard title={isHR ? "Pending Approvals" : "Certificates & Classes"} data={donutData} height={220} />
+      </div>
+      <section className="staff-panel"><h2>Quick actions</h2><div className="staff-quick-actions">{navigation.filter(([label])=>label!=="Overview").slice(0,6).map(([label,Icon])=><button key={label} type="button" onClick={()=>setActiveTab(label)}><Icon size={19}/>{label}</button>)}</div></section>
+    </>;
   }
 
   function renderDirectory(list, title) {
@@ -398,18 +432,33 @@ export default function StaffDashboard({ token, role, onLogout }) {
  
   else content = renderOverview();
 
-  return <div className="staff-app-shell">
-    <a className="skip-link" href="#main-content">Skip to main content</a>
-    <aside className="staff-sidebar">
-      <div className="staff-brand"><div className="staff-brand-logo"><ShieldCheck size={23}/></div><div><strong>School Management</strong><span>{isHR ? "HR Workspace" : "Office Workspace"}</span></div></div>
-      <p className="staff-sidebar-caption">WORKSPACE</p>
-      <nav className="staff-navigation">{navigation.map(([label,Icon])=><button type="button" key={label} className={`staff-nav-item ${activeTab===label?"active":""}`} onClick={()=>{setActiveTab(label);setQuery("");setError("");setNotice("");}}><Icon size={18}/><span>{label}</span></button>)}</nav>
-      <div className="staff-sidebar-bottom"><div className="staff-role-chip"><UserRound size={15}/>{isHR?"HR Manager":"Clerk / Office"}</div><button type="button" className="staff-logout" onClick={onLogout}><LogOut size={17}/> Sign out</button></div>
-    </aside>
-    <main className="staff-main" id="main-content" tabIndex={-1}><header className="staff-topbar"><div><span>School operations / </span><strong>{activeTab}</strong></div><div className="staff-topbar-actions"><span className="staff-connected"><span/> API workspace</span><button type="button" className="staff-icon-button" onClick={()=>setReload(n=>n+1)} aria-label="Refresh"><RefreshCw size={18}/></button><button type="button" className="staff-topbar-logout mobile-signout" onClick={onLogout}><LogOut size={16}/> Sign out</button></div></header>
-      <div className="staff-content">{error&&<div className="staff-alert error" role="alert"><AlertCircle size={18}/><span>{error}</span><button type="button" onClick={()=>setError("")} aria-label="Dismiss"><X size={15}/></button></div>}{notice&&<div className="staff-alert success" role="status"><CheckCircle2 size={18}/><span>{notice}</span><button type="button" onClick={()=>setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}{loading&&activeTab!=="Overview"?<div className="staff-panel"><div className="staff-loading"><RefreshCw size={19}/> Loading {activeTab.toLowerCase()}…</div></div>:content}</div>
-    </main>
-  </div>;
+  const appShellNav = navigation.map(([label, icon]) => ({ label, icon }));
+
+  return (
+    <AppShell
+      navigation={appShellNav}
+      activeTab={activeTab}
+      setActiveTab={(label) => {
+        setActiveTab(label);
+        setQuery("");
+        setError("");
+        setNotice("");
+      }}
+      user={{ name: isHR ? "HR Manager" : "Clerk" }}
+      role={isHR ? "HR" : "Clerk"}
+      onLogout={onLogout}
+      onRefresh={() => setReload(n => n + 1)}
+      notices={notices}
+      portalName={isHR ? "HR Workspace" : "Office Workspace"}
+    >
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <div className="staff-content" id="main-content" tabIndex={-1}>
+        {error && <div className="staff-alert error" role="alert"><AlertCircle size={18}/><span>{error}</span><button type="button" onClick={()=>setError("")} aria-label="Dismiss"><X size={15}/></button></div>}
+        {notice && <div className="staff-alert success" role="status"><CheckCircle2 size={18}/><span>{notice}</span><button type="button" onClick={()=>setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
+        {loading && activeTab!=="Overview"?<div className="staff-panel"><div className="staff-loading"><RefreshCw size={19}/> Loading {activeTab.toLowerCase()}…</div></div>:content}
+      </div>
+    </AppShell>
+  );
 }
 
 function PageHeading({ title, subtitle }) { return <div className="staff-page-heading"><div><p className="staff-eyebrow">SCHOOL OPERATIONS</p><h1>{title}</h1><p>{subtitle}</p></div></div>; }
