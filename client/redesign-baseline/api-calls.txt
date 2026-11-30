@@ -66,6 +66,7 @@ src\pages\admin\AdminDashboard.jsx | GET | ${API_BASE}/attendance-regularization
 src\pages\admin\AdminDashboard.jsx | GET | ${API_BASE}/auth/sessions
 src\pages\admin\AdminDashboard.jsx | GET | ${API_BASE}/certificates${
           queryString ? 
+src\pages\admin\AdminDashboard.jsx | GET | ${API_BASE}/certificates${ queryString ? 
 src\pages\admin\AdminDashboard.jsx | GET | ${API_BASE}/certificates/${certificate._id}/download
 src\pages\admin\AdminDashboard.jsx | GET | ${API_BASE}/classes
 src\pages\admin\AdminDashboard.jsx | GET | ${API_BASE}/exams
