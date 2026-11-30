@@ -8,6 +8,8 @@ import {
 import "./ParentDashboard.css";
 import MyProfile from "../components/MyProfile";
 import StudyMaterialResource from "../components/StudyMaterialResource";
+import { DonutCard } from "../components/ui/DonutCard";
+import { BarChartCard } from "../components/ui/BarChartCard";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 const navigation = [
@@ -88,6 +90,15 @@ export default function ParentDashboard({ token, onLogout }) {
 
   function renderOverview() {
     if (!child) return <Empty title="No child linked yet" description="Your parent account is active, but no student profile is linked to it. Contact the school office to link your account using your parent email." />;
+    const attData = [
+      { name: "Present", value: child.attendance?.present || 0 },
+      { name: "Absent", value: child.attendance?.absent || 0 },
+      { name: "Late", value: child.attendance?.late || 0 },
+    ].filter(x => x.value > 0);
+    const marksData = (child.results || []).map(r => ({
+      name: r.examId?.subjectId?.name || r.examId?.title || "Exam",
+      value: Number(r.marksObtained || 0)
+    }));
     return <>
       <div className="parent-stats-grid">
         <Stat icon={CalendarDays} label="Attendance" value={`${child.attendance?.percentage ?? 0}%`} meta={`${child.attendance?.present ?? 0} present records`} />
@@ -95,7 +106,11 @@ export default function ParentDashboard({ token, onLogout }) {
         <Stat icon={Wallet} label="Outstanding fees" value={money(child.feeSummary?.balance)} meta="Current fee balance" />
         <Stat icon={ClipboardList} label="Assignments" value={child.assignments?.filter((a) => a.submissionStatus === "pending").length || 0} meta="Awaiting submission" />
       </div>
-      <div className="parent-overview-grid">
+      <div className="parent-overview-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginTop: 20 }}>
+        <DonutCard title="Child Attendance Breakdown" data={attData} height={220} />
+        <BarChartCard title="Subject Marks" data={marksData} height={220} />
+      </div>
+      <div className="parent-overview-grid" style={{ marginTop: 20 }}>
         <section className="parent-panel"><PanelHeading title="Recent academic results" icon={Award} action={() => setActiveTab("Academic Progress")} />
           {child.results?.length ? child.results.slice(0, 4).map((result) => <div className="parent-list-row" key={result._id}><div><strong>{result.examId?.title || "Examination"}</strong><span>{result.examId?.subjectId?.name || "Subject"} · {dateLabel(result.examId?.examDate)}</span></div><b>{result.marksObtained}/{result.examId?.totalMarks ?? "—"}</b></div>) : <Empty title="No results published" description="Published results will appear here." />}
         </section>

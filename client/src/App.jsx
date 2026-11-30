@@ -11,6 +11,8 @@ import ParentDashboard from "./pages/ParentDashboard";
 import PrincipalDashboard from "./pages/PrincipalDashboard";
 import StudyMaterialResource from "./components/StudyMaterialResource";
 import { AppShell } from "./components/ui/AppShell";
+import { DonutCard } from "./components/ui/DonutCard";
+import { BarChartCard } from "./components/ui/BarChartCard";
 import {
   LayoutDashboard,
   ClipboardList,
@@ -426,6 +428,12 @@ function DashboardOverview({
     { key: "half_day", label: "Half-day", value: attendance.half_day ?? 0 },
   ];
 
+  const attendanceChartData = attendanceStatuses.filter((s) => s.value > 0);
+  const examChartData = results.map((r) => ({
+    name: r.examId?.subjectId?.name || r.examId?.title || "Exam",
+    value: Number(r.marksObtained || 0),
+  }));
+
   return (
     <>
       <div className="page-heading">
@@ -601,6 +609,9 @@ function DashboardOverview({
             </div>
           </div>
         </section>
+
+        <DonutCard title="Attendance Breakdown" data={attendanceChartData} height={220} />
+        <BarChartCard title="Subject Scores" data={examChartData} height={220} />
 
         <section className="content-card timetable-panel">
           <SectionHeading
