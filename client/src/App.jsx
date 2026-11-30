@@ -10,6 +10,7 @@ import AiAssistantPage from "./pages/AiAssistantPage";
 import ParentDashboard from "./pages/ParentDashboard";
 import PrincipalDashboard from "./pages/PrincipalDashboard";
 import StudyMaterialResource from "./components/StudyMaterialResource";
+import { AppShell } from "./components/ui/AppShell";
 import {
   LayoutDashboard,
   ClipboardList,
@@ -170,7 +171,7 @@ function EmptyState({
   );
 }
 
-function StatCard({ icon: Icon, label, value, color }) {
+function StatCardComponent({ icon: Icon, label, value, color }) {
   return (
     <div className={`stat-card stat-${color}`}>
       <div className="stat-card-top">
@@ -491,28 +492,28 @@ function DashboardOverview({
         </section>
 
         <section className="stats-panel">
-          <StatCard
+          <StatCardComponent
             icon={FileText}
             label="Upcoming Assignments"
             value={summary.upcomingAssignments}
             color="blue"
           />
 
-          <StatCard
+          <StatCardComponent
             icon={Clock}
             label="Pending Assignments"
             value={summary.pendingAssignments}
             color="orange"
           />
 
-          <StatCard
+          <StatCardComponent
             icon={CalendarDays}
             label="Upcoming Exams"
             value={summary.upcomingExams}
             color="purple"
           />
 
-          <StatCard
+          <StatCardComponent
             icon={Trophy}
             label="Published Results"
             value={summary.publishedResults}
@@ -1341,7 +1342,6 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
   const [error, setError] = useState("");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useLayoutEffect(() => {
     const expireSession = () => {
@@ -1434,7 +1434,6 @@ function App() {
     if (token && userRole === "student") {
       loadDashboard(token);
     }
-    // The dashboard is loaded when the token or role changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, userRole]);
 
@@ -1496,8 +1495,8 @@ function App() {
       setUserRole(normalizedRole);
       setDashboard(null);
       setActiveTab("Dashboard");
-      setMobileMenuOpen(false);
       setToken(authToken);
+
       return { success: true };
     } catch (loginError) {
       const message = loginError.response?.data?.message || loginError.message || "Unable to sign in. Please check your credentials.";
@@ -1517,14 +1516,13 @@ function App() {
       sessionStorage.setItem(TOKEN_KEY, payload.token);
       if (payload.refreshToken) sessionStorage.setItem(REFRESH_TOKEN_KEY, payload.refreshToken);
       sessionStorage.setItem(ROLE_KEY, normalizedRole);
-      setUserRole(normalizedRole); setDashboard(null); setActiveTab("Dashboard"); setMobileMenuOpen(false); setToken(payload.token); setError("");
+      setUserRole(normalizedRole); setDashboard(null); setActiveTab("Dashboard"); setToken(payload.token); setError("");
       return { success: true };
     } catch (verificationError) {
       return { success: false, message: verificationError.response?.data?.message || verificationError.message || "Unable to verify the code." };
     }
   }
 
-  // Submit text and/or an attachment through the authenticated API.
   async function handleAssignmentSubmit(assignmentId, answerText, attachment = null) {
     let fileData = "";
     if (attachment) {
@@ -1568,12 +1566,10 @@ function App() {
     setDashboard(null);
     setActiveTab("Dashboard");
     setError("");
-    setMobileMenuOpen(false);
   }
 
   function navigateTo(label) {
     setActiveTab(label);
-    setMobileMenuOpen(false);
     setError("");
   }
 
@@ -1627,7 +1623,6 @@ function App() {
   }
 
   const profile = dashboard?.profile || {};
-  const name = profile.name || "Student";
 
   let pageContent = null;
 
@@ -1688,215 +1683,75 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main-content">Skip to main content</a>
-      {mobileMenuOpen && (
-        <button
-          type="button"
-          className="sidebar-overlay"
-          aria-label="Close navigation"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
-
-      <aside
-        className={`sidebar ${mobileMenuOpen ? "sidebar-open" : ""
-          }`}
-      >
-        <div className="brand">
-          <div className="brand-logo">
-            <BookOpenCheck size={27} />
+    <AppShell
+      navigation={navigation}
+      activeTab={activeTab}
+      setActiveTab={navigateTo}
+      user={profile}
+      role="Student"
+      onLogout={handleLogout}
+      onRefresh={() => loadDashboard(token)}
+      portalName="Student Portal"
+    >
+      {[
+        "Fees & Payments",
+        "Certificates",
+        "AI Learning Assistant",
+        "Progress Card",
+      ].includes(activeTab) ? (
+        pageContent
+      ) : loading && !dashboard ? (
+        <div className="loading-state">
+          <div className="loading-spinner" />
+          <strong>Loading your dashboard</strong>
+          <p>Retrieving your latest academic information.</p>
+        </div>
+      ) : error ? (
+        <section className="content-card error-state-card">
+          <div className="error-state-icon">
+            <RefreshCw size={24} />
           </div>
 
-          <div className="brand-text">
-            <strong>
-              <span>School</span> Management
-            </strong>
-            <small>Student Portal</small>
-          </div>
+          <h2>We couldn't load that data</h2>
+          <p>{error}</p>
 
           <button
-            className="sidebar-close"
+            className="primary-button"
             type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Close menu"
+            onClick={() => loadDashboard(token)}
           >
-            <X size={21} />
+            <RefreshCw size={16} />
+            Try again
           </button>
+
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={handleLogout}
+          >
+            Sign in again
+          </button>
+        </section>
+      ) : dashboard ? (
+        pageContent
+      ) : (
+        <div className="loading-state">
+          <div className="loading-spinner" />
+          <strong>Getting things ready</strong>
         </div>
+      )}
 
-        <div className="sidebar-caption">MENU</div>
+      {dashboard && !error && (
+        <footer className="app-footer">
+          <span>School Management System</span>
 
-        <nav className="sidebar-nav">
-          {navigation.map(({ label, icon: Icon }) => (
-            <button
-              key={label}
-              className={`nav-item ${activeTab === label ? "nav-item-active" : ""
-                }`}
-              type="button"
-              onClick={() => navigateTo(label)}
-            >
-              <Icon size={19} strokeWidth={1.8} />
-              <span>{label}</span>
-
-              {activeTab === label && (
-                <span className="nav-active-mark" />
-              )}
-            </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="sidebar-academic">
-            <div className="academic-icon">
-              <GraduationCap size={21} />
-            </div>
-
-            <div>
-              <span>Academic year</span>
-              <strong>{profile.academicYear || "—"}</strong>
-            </div>
-          </div>
-
-          <div className="sidebar-account">
-            <div className="small-avatar">{getInitials(name)}</div>
-
-            <div className="sidebar-account-info">
-              <strong>{name}</strong>
-              <span>Student account</span>
-            </div>
-
-            <button
-              className="logout-icon-button"
-              type="button"
-              onClick={handleLogout}
-              aria-label="Sign out"
-              title="Sign out"
-            >
-              <LogOut size={17} />
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      <div className="workspace">
-        <header className="topbar">
-          <div className="topbar-left">
-            <button
-              className="mobile-menu-button"
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation"
-            >
-              <Menu size={22} />
-            </button>
-
-            <div className="breadcrumb">
-              <span>Student Portal</span>
-              <span className="breadcrumb-separator">/</span>
-              <strong>{activeTab}</strong>
-            </div>
-          </div>
-
-          <div className="topbar-right">
-            <div className="connected-indicator">
-              <span />
-              Live account
-            </div>
-
-            <button
-              className="topbar-icon-button"
-              type="button"
-              onClick={() => loadDashboard(token)}
-              aria-label="Refresh dashboard"
-              title="Refresh dashboard"
-            >
-              <RefreshCw size={18} />
-            </button>
-
-            <div className="topbar-profile">
-              <div className="small-avatar">{getInitials(name)}</div>
-
-              <div className="topbar-profile-info">
-                <strong>{name}</strong>
-                <span>Student</span>
-              </div>
-            </div>
-
-            <button
-              className="topbar-icon-button"
-              type="button"
-              onClick={handleLogout}
-              aria-label="Sign out"
-              title="Sign out"
-            >
-              <LogOut size={18} />
-            </button>
-          </div>
-        </header>
-
-        <main className="main-content" id="main-content" tabIndex={-1}>
-          {[
-            "Fees & Payments",
-            "Certificates",
-            "AI Learning Assistant",
-            "Progress Card",
-          ].includes(activeTab) ? (
-            pageContent
-          ) : loading && !dashboard ? (
-            <div className="loading-state">
-              <div className="loading-spinner" />
-              <strong>Loading your dashboard</strong>
-              <p>Retrieving your latest academic information.</p>
-            </div>
-          ) : error ? (
-            <section className="content-card error-state-card">
-              <div className="error-state-icon">
-                <RefreshCw size={24} />
-              </div>
-
-              <h2>We couldn't load that data</h2>
-              <p>{error}</p>
-
-              <button
-                className="primary-button"
-                type="button"
-                onClick={() => loadDashboard(token)}
-              >
-                <RefreshCw size={16} />
-                Try again
-              </button>
-
-              <button
-                className="secondary-button"
-                type="button"
-                onClick={handleLogout}
-              >
-                Sign in again
-              </button>
-            </section>
-          ) : dashboard ? (
-            pageContent
-          ) : (
-            <div className="loading-state">
-              <div className="loading-spinner" />
-              <strong>Getting things ready</strong>
-            </div>
-          )}
-
-          {dashboard && !error && (
-            <footer className="app-footer">
-              <span>School Management System</span>
-
-              <span>
-                <span className="footer-status-dot" />
-                Your dashboard is connected to the school API
-              </span>
-            </footer>
-          )}
-        </main>
-      </div>
-    </div>
+          <span>
+            <span className="footer-status-dot" />
+            Your dashboard is connected to the school API
+          </span>
+        </footer>
+      )}
+    </AppShell>
   );
 }
 
