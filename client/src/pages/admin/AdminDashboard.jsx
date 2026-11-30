@@ -37,6 +37,28 @@ import TimetableManager from "../../components/TimetableManager";
 import ProgramExpenses from "../../components/ProgramExpenses";
 import ClassManagementWorkspace from "../../components/ClassManagementWorkspace";
 import MyProfile from "../../components/MyProfile";
+import { AppShell } from "../../components/ui/AppShell";
+import { BarChartCard } from "../../components/ui/BarChartCard";
+import { DonutCard } from "../../components/ui/DonutCard";
+
+const adminNav = [
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "exams", label: "Exams & Results", icon: GraduationCap },
+  { id: "students", label: "Student Management", icon: Users },
+  { id: "teachers", label: "Teacher Management", icon: UserCog },
+  { id: "staff", label: "Staff Accounts", icon: BriefcaseBusiness },
+  { id: "leaves", label: "Leave Regulation", icon: CalendarCheck },
+  { id: "regularization", label: "Attendance Regularization", icon: CalendarCheck },
+  { id: "payroll", label: "Payroll & Salary", icon: Wallet },
+  { id: "fees", label: "Fee Management", icon: CreditCard },
+  { id: "expenses", label: "Program Expenses", icon: Wallet },
+  { id: "security", label: "Login Activity", icon: History },
+  { id: "auditLogs", label: "Audit Logs", icon: ShieldCheck },
+  { id: "notices", label: "Notices & Announcements", icon: BellRing },
+  { id: "certificates", label: "Certificate Management", icon: Award },
+  { id: "timetable", label: "Timetable Management", icon: CalendarCheck },
+  { id: "profile", label: "My Profile", icon: UserRoundCog },
+];
 
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
