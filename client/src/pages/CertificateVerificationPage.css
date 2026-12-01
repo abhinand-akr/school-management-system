@@ -1,67 +1,101 @@
 .certificate-verify-page {
-  min-height: 100vh;
   display: grid;
+  min-height: 100dvh;
   place-items: center;
-  padding: 28px;
+  padding: clamp(20px, 4vw, 48px);
   background: var(--page);
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 .certificate-verify-card {
-  width: min(620px, 100%);
-  padding: 38px;
+  width: min(680px, 100%);
+  padding: clamp(26px, 5vw, 48px);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
 .certificate-verify-brand {
-  font-size: 11px;
-  letter-spacing: .18em;
+  margin-bottom: 32px;
   color: var(--muted);
+  font-size: 11px;
   font-weight: 800;
-  margin-bottom: 38px;
+  letter-spacing: 0.14em;
 }
 
 .certificate-verify-card h1 {
-  font-size: 30px;
-  margin: 12px 0;
+  margin: 14px 0 10px;
   color: var(--text);
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .certificate-verify-card p {
+  max-width: 56ch;
+  margin: 0;
   color: var(--muted);
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .certificate-verify-valid,
 .certificate-verify-invalid,
 .certificate-verify-loader {
-  width: 42px;
-  height: 42px;
+  display: block;
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
+.certificate-verify-valid {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
 .certificate-verify-invalid {
+  background: var(--red-soft);
   color: var(--red);
 }
 
+.certificate-verify-loader {
+  animation: certificate-verify-spin 1.2s linear infinite;
+}
+
 .certificate-verify-eyebrow {
-  font-size: 11px;
-  letter-spacing: .15em;
-  font-weight: 800;
+  margin-top: 24px !important;
   color: var(--accent) !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: 0.13em;
 }
 
 .certificate-verify-card dl {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 14px;
-  margin-top: 28px;
-  padding-top: 22px;
+  grid-template-columns: minmax(130px, 0.75fr) minmax(0, 1.25fr);
+  column-gap: 18px;
+  margin: 28px 0 0;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
+}
+
+.certificate-verify-card dt,
+.certificate-verify-card dd {
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .certificate-verify-card dt {
@@ -72,18 +106,37 @@
   margin: 0;
   color: var(--text);
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
-@media(max-width: 520px) {
+@keyframes certificate-verify-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
   .certificate-verify-card {
     padding: 24px;
   }
+
   .certificate-verify-card dl {
-    grid-template-columns: 1fr;
-    gap: 5px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
+
+  .certificate-verify-card dt {
+    padding-bottom: 2px;
+    border-bottom: 0;
+  }
+
   .certificate-verify-card dd {
-    margin-bottom: 10px;
+    padding-top: 0;
+    margin-bottom: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-verify-loader {
+    animation: none;
   }
 }

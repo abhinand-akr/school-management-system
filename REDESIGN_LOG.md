@@ -54,3 +54,26 @@ All 11 phases of the School Management System v2 frontend redesign have been suc
 - The full database-backed, all-role E2E pass could not be run: MongoDB,
   Docker, and a local database listener were unavailable.
 - Phase 2 is complete and ready for review; stop before starting Phase 3.
+
+## Phase 3 - Authentication and public verification
+
+- Updated the split-screen sign-in, OTP, activation, password recovery/reset,
+  and certificate verification styling with the existing theme tokens.
+- The sign-in form remains on the left side of the split screen. Saved light and
+  dark themes are applied before React renders public pages.
+- Authentication handlers, routes, fields, and API requests were preserved.
+  Certificate verification keeps the same API call and state behavior.
+- Client `npm run build`: passed. Client lint remains unavailable; there is no
+  `lint` script in `client/package.json`.
+- Server `npm test`: passed, 20 tests and 0 failures. No server files changed.
+- API contract check: 154 Axios call expressions, matching the 154-call
+  baseline. No endpoint or request behavior was changed.
+- Mocked browser checks covered OTP, forgot password, activation request,
+  password reset validation/success, account activation, valid/invalid
+  certificates, persisted dark mode, and keyboard skip-link behavior.
+- Responsive checks at 1366x768, 1920x1080, and 390x844 reported no horizontal
+  overflow. Screenshots for the changed states are in
+  `client/redesign-screenshots/phase-3/`.
+- The database-backed seven-role E2E suite remains unavailable because MongoDB,
+  Docker, and a local database listener are unavailable.
+- Phase 3 is complete and ready for review. Stop before starting Phase 4.
