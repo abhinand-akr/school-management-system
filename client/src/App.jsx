@@ -17,6 +17,8 @@ const BarChartCard = lazy(() =>
   import("./components/ui/BarChartCard").then((module) => ({ default: module.BarChartCard }))
 );
 import { AppShell } from "./components/ui/AppShell";
+import { EmptyState } from "./components/ui/EmptyState";
+import { StatCard } from "./components/ui/StatCard";
 import {
   LayoutDashboard,
   ClipboardList,
@@ -24,7 +26,6 @@ import {
   BookOpen,
   UserRound,
   GraduationCap,
-  ArrowUpRight,
   FileText,
   Clock,
   CheckCircle2,
@@ -169,37 +170,21 @@ function SectionHeading({ icon: Icon, title, action, onAction }) {
   );
 }
 
-function EmptyState({
-  icon: Icon = BookOpen,
-  title,
-  description,
-}) {
-  return (
-    <div className="empty-state">
-      <div className="empty-state-icon">
-        <Icon size={30} strokeWidth={1.5} />
-      </div>
-
-      <strong>{title}</strong>
-      <p>{description}</p>
-    </div>
-  );
-}
-
 function StatCardComponent({ icon: Icon, label, value, color }) {
+  const colorMap = {
+    blue: "accent",
+    orange: "amber",
+    purple: "violet",
+    green: "green",
+  };
+
   return (
-    <div className={`stat-card stat-${color}`}>
-      <div className="stat-card-top">
-        <span className="stat-icon">
-          <Icon size={19} />
-        </span>
-
-        <ArrowUpRight className="stat-arrow" size={17} />
-      </div>
-
-      <p>{label}</p>
-      <strong>{value ?? 0}</strong>
-    </div>
+    <StatCard
+      icon={Icon}
+      label={label}
+      value={value}
+      color={colorMap[color] || "accent"}
+    />
   );
 }
 
@@ -441,7 +426,9 @@ function DashboardOverview({
     { key: "half_day", label: "Half-day", value: attendance.half_day ?? 0 },
   ];
 
-  const attendanceChartData = attendanceStatuses.filter((s) => s.value > 0);
+  const attendanceChartData = attendanceStatuses
+    .filter((status) => status.value > 0)
+    .map(({ label, value }) => ({ name: label, value }));
   const examChartData = results.map((r) => ({
     name: r.examId?.subjectId?.name || r.examId?.title || "Exam",
     value: Number(r.marksObtained || 0),
@@ -1738,6 +1725,7 @@ function App() {
       onLogout={handleLogout}
       onRefresh={() => loadDashboard(token)}
       portalName="Student Portal"
+      variant="student"
     >
       <Suspense fallback={<RouteLoading />}>
         {[

@@ -34,3 +34,23 @@ All 11 phases of the School Management System v2 frontend redesign have been suc
 
 ### Git Status
 - Working tree clean. All phases committed with descriptive commit messages.
+
+## Phase 2 — Student portal shell
+
+- Implemented the redesigned student portal shell and shared UI components,
+  scoped the new layout to the student portal, and kept the light/dark switch.
+- Updated the student attendance chart labels without changing API requests.
+- Client `npm run build`: passed.
+- Client lint: unavailable; `client/package.json` has no `lint` script.
+- Server `npm test`: passed, 20 tests and 0 failures. No server files changed.
+- API contract check: 154 Axios calls, matching the 154-line baseline; zero
+  changed Axios call lines.
+- Browser smoke check: all 11 student navigation tabs rendered with mocked API
+  data and no page or console errors. The theme toggle persisted via
+  `school_theme`; the mobile drawer opened and closed, with no horizontal
+  overflow at 390px after responsive charts settled.
+- Regenerated dashboard screenshots at 1366x768, 1920x1080, and 390x844 in
+  `client/redesign-screenshots/phase-2/`.
+- The full database-backed, all-role E2E pass could not be run: MongoDB,
+  Docker, and a local database listener were unavailable.
+- Phase 2 is complete and ready for review; stop before starting Phase 3.

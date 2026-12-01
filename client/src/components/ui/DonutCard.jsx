@@ -1,14 +1,14 @@
 import { Card } from "./Card";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
 
-const COLORS = ["#2563eb", "#16a34a", "#d97706", "#7c3aed", "#0d9488", "#dc2626"];
+const COLORS = ["var(--accent)", "var(--green)", "var(--amber)", "var(--violet)", "var(--teal)", "var(--red)"];
 
 export function DonutCard({ title, data = [], height = 220 }) {
   return (
     <Card title={title}>
       {data.length === 0 ? (
-        <div style={{ height, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)", fontSize: 13 }}>
-          No data for chart
+        <div className="chart-empty-state" style={{ minHeight: height }}>
+          No chart data available.
         </div>
       ) : (
         <div style={{ width: "100%", height }}>

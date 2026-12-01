@@ -1,12 +1,12 @@
 import { Card } from "./Card";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 
-export function BarChartCard({ title, data = [], dataKey = "value", nameKey = "name", color = "#2563eb", height = 220 }) {
+export function BarChartCard({ title, data = [], dataKey = "value", nameKey = "name", color = "var(--accent)", height = 220 }) {
   return (
     <Card title={title}>
       {data.length === 0 ? (
-        <div style={{ height, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)", fontSize: 13 }}>
-          No data for chart
+        <div className="chart-empty-state" style={{ minHeight: height }}>
+          No chart data available.
         </div>
       ) : (
         <div style={{ width: "100%", height }}>

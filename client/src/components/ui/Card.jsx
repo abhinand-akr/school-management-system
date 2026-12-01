@@ -1,6 +1,6 @@
-export function Card({ title, actionLabel, onAction, children, style = {} }) {
+export function Card({ title, actionLabel, onAction, children, style = {}, className = "" }) {
   return (
-    <div className="ui-card" style={style}>
+    <section className={`ui-card ${className}`.trim()} style={style}>
       {title && (
         <div className="ui-card-header">
           <h3 className="ui-card-title">{title}</h3>
@@ -12,6 +12,6 @@ export function Card({ title, actionLabel, onAction, children, style = {} }) {
         </div>
       )}
       {children}
-    </div>
+    </section>
   );
 }

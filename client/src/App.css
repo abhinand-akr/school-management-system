@@ -1,17 +1,11 @@
 :root {
-  --navy: #112b4d;
-  --navy-light: #183a64;
-  --blue: #3379ea;
-  --blue-dark: #2563cb;
-  --blue-soft: #eaf2ff;
-  --text: #182d4e;
-  --muted: #7889a3;
-  --border: #e4ebf5;
-  --surface: #ffffff;
-  --page: #f4f7fc;
-  --green: #3b82f6;
-  --radius: 15px;
-  --shadow: 0 4px 20px rgba(25, 55, 94, 0.035);
+  --navy: var(--sidebar-from);
+  --navy-light: var(--sidebar-to);
+  --blue: var(--accent);
+  --blue-dark: var(--accent-strong);
+  --blue-soft: var(--accent-soft);
+  --radius: var(--radius-card);
+  --shadow: var(--shadow-card);
 }
 
 /* =========================================
@@ -2536,4 +2530,86 @@ textarea {
   color: #2d7550;
   font-size: 12px;
   line-height: 1.6;
+}
+
+[data-theme="dark"] .app-shell-redesigned :is(
+  .profile-overview-card,
+  .content-card,
+  .assignment-card,
+  .assignment-submit-form,
+  .attendance-chart,
+  .attendance-detail-card,
+  .profile-page-card,
+  .progress-stat,
+  .simple-list-item,
+  .timetable-item,
+  .material-page-card
+) {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="dark"] .app-shell-redesigned :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  .profile-details-grid,
+  .result-marks,
+  .neutral-pill
+) {
+  color: var(--text);
+}
+
+[data-theme="dark"] .app-shell-redesigned :is(
+  .page-subtitle,
+  .detail-label,
+  .assignment-description,
+  .assignment-meta,
+  .material-info span,
+  .result-info span,
+  .timetable-day span,
+  .timetable-subject span,
+  .attendance-chart-label,
+  .attendance-chart-description
+) {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .app-shell-redesigned :is(
+  .profile-detail,
+  .assignment-score,
+  .timetable-time
+) {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .app-shell-redesigned :is(
+  .empty-state,
+  .attendance-progress-track,
+  .attendance-ring
+) {
+  border-color: var(--border);
+  background-color: var(--surface-2);
+  color: var(--muted);
+}
+
+[data-theme="dark"] .app-shell-redesigned .stats-panel {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .app-shell-redesigned .academic-year-badge,
+[data-theme="dark"] .app-shell-redesigned .attendance-stat {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+[data-theme="dark"] .app-shell-redesigned .attendance-progress-fill {
+  background: var(--accent);
 }
