@@ -1,5 +1,27 @@
 # Redesign Log - Final Report
 
+## Reference-driven redesign baseline — 2026-12-01
+
+This is a new redesign pass using the supplied AI Interview System reference.
+The existing source was already committed at `0a6c996` before this pass; the
+worktree was clean at baseline. No application or server source was changed.
+
+- Client `npm run build`: passed.
+- Client `npm run lint`: unavailable; `client/package.json` has no `lint` script.
+- Server `npm test`: passed, 20 tests and 0 failures.
+- Server diff from baseline: empty.
+- Dependencies were already installed; no package manifests changed, so install
+  commands were not rerun.
+- Refreshed `client/redesign-baseline/api-calls.txt` from `client/src`: 154
+  sorted Axios calls.
+- Refreshed `client/redesign-baseline/features.md` against the current portal
+  navigation and controls.
+- The current shared shell has a theme toggle. The new brief requires light-only
+  styling but also says not to delete features; resolve that conflict before
+  the phase that changes the toggle.
+
+The earlier redesign report below is retained as historical context.
+
 ## Completion Summary
 All 11 phases of the School Management System v2 frontend redesign have been successfully executed and verified.
 
