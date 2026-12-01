@@ -29,6 +29,7 @@ import {
   History,
   Wallet,
   Clock,
+  UserRoundCog,
 } from "lucide-react";
 import "./AdminDashboard.css";
 import FeeManagement from "./FeeManagement";
@@ -404,20 +405,10 @@ export default function AdminDashboard({ token, role, onLogout }) {
       const list = response.data?.students || [];
 
       setStudents(list);
-
       setCertificateForm((current) => ({
         ...current,
-        studentId:
-          current.studentId || list[0]?._id || "",
+        studentId: current.studentId || list[0]?._id || "",
       }));
-
-      setStudentForm((current) => {
-        if (current.classId || list.length === 0) {
-          return current;
-        }
-
-        return current;
-      });
     } catch (requestError) {
       setStudentError(
         requestError.response?.data?.message ||
@@ -431,8 +422,6 @@ export default function AdminDashboard({ token, role, onLogout }) {
   const loadClasses = useCallback(async () => {
     if (!token) return;
 
-    setLoadingClasses(true);
-
     try {
       const response = await axios.get(`${API_BASE}/classes`, {
         headers: {
@@ -443,39 +432,11 @@ export default function AdminDashboard({ token, role, onLogout }) {
       const list = response.data?.classes || [];
 
       setClasses(list);
-
-      setStudentForm((current) => {
-        if (current.classId || list.length === 0) {
-          return current;
-        }
-
-        const firstClass = list.find(
-          (classItem) => classItem.status === "active"
-        );
-
-        if (!firstClass) {
-          return {
-            ...current,
-            classId: "",
-            sectionId: "",
-          };
-        }
-
-        return {
-          ...current,
-          classId: firstClass._id,
-          sectionId: firstClass.sections?.[0]?._id || "",
-          academicYear:
-            firstClass.academicYear || current.academicYear,
-        };
-      });
     } catch (requestError) {
       setStudentError(
         requestError.response?.data?.message ||
           "Unable to load classes."
       );
-    } finally {
-      setLoadingClasses(false);
     }
   }, [token]);
 

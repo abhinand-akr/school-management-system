@@ -23,22 +23,47 @@
   --red: #dc2626;
   --red-soft: #fdecec;
 
-  --radius-card: 16px;
-  --radius-btn: 10px;
-  --radius-input: 10px;
+  --radius-card: 8px;
+  --radius-btn: 9px;
+  --radius-input: 9px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgba(16,33,70,.04), 0 6px 20px rgba(16,33,70,.06);
+  --shadow-card: 0 1px 3px rgba(16,33,70,.05), 0 4px 16px rgba(16,33,70,.06);
   --shadow-accent: 0 4px 14px rgba(37,99,235,0.25);
+  --gradient-btn: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --gradient-surface: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+}
 
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background-color: var(--page);
-  box-sizing: border-box;
+[data-theme="dark"] {
+  --page: #0b1326;
+  --surface: #111c33;
+  --surface-2: #162540;
+  --border: #233759;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --sidebar-from: #070e1b;
+  --sidebar-to: #0c182c;
+  --sidebar-text: #cbd5e1;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --green: #22c55e;
+  --green-soft: rgba(34, 197, 94, 0.15);
+  --violet: #8b5cf6;
+  --violet-soft: rgba(139, 92, 246, 0.15);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --teal: #14b8a6;
+  --teal-soft: rgba(20, 184, 166, 0.15);
+  --red: #ef4444;
+  --red-soft: rgba(239, 68, 68, 0.15);
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --gradient-btn: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --gradient-surface: linear-gradient(145deg, #111c33 0%, #0f172a 100%);
 }
 
 *, *::before, *::after {
-  box-sizing: inherit;
+  box-sizing: border-box;
 }
 
 body {
@@ -48,6 +73,16 @@ body {
   color: var(--text);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Buttons spacing & corner radius */
+button, .btn, .primary-button, .secondary-button, .login-submit, .teacher-grade-button, .admin-publish-button {
+  border-radius: var(--radius-btn) !important;
+  gap: 10px;
+  margin-right: 6px;
+  margin-bottom: 6px;
+  transition: all 0.2s ease;
 }
 
 /* Shared UI Components CSS */
@@ -69,7 +104,7 @@ body {
   left: 0;
   z-index: 100;
   transition: transform 0.3s ease;
-  border-right: 1px solid rgba(255,255,255,0.06);
+  border-right: 1px solid var(--border);
 }
 
 .sidebar-header {
@@ -83,8 +118,8 @@ body {
 .sidebar-brand-icon {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  background: var(--accent);
+  border-radius: var(--radius-btn);
+  background: var(--gradient-btn);
   color: #fff;
   display: flex;
   align-items: center;
@@ -114,7 +149,7 @@ body {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .nav-item {
@@ -123,7 +158,7 @@ body {
   gap: 12px;
   padding: 10px 14px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   color: var(--sidebar-text);
   background: transparent;
   border: none;
@@ -136,12 +171,12 @@ body {
 }
 
 .nav-item:hover {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.08);
   color: #fff;
 }
 
 .nav-item.active {
-  background: var(--accent);
+  background: var(--gradient-btn);
   color: #fff;
   font-weight: 600;
   box-shadow: var(--shadow-accent);
@@ -156,7 +191,7 @@ body {
 .sidebar-info-card {
   background: rgba(255,255,255,0.06);
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   font-size: 12px;
   color: var(--sidebar-text);
 }
@@ -205,13 +240,13 @@ body {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .topbar-icon-btn {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   background: var(--surface-2);
   border: 1px solid var(--border);
   display: flex;
@@ -275,7 +310,7 @@ body {
 
 /* Stat Card */
 .stat-card {
-  background: var(--surface);
+  background: var(--gradient-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 20px;
@@ -290,7 +325,7 @@ body {
 .stat-icon {
   width: 46px;
   height: 46px;
-  border-radius: 13px;
+  border-radius: var(--radius-btn);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -411,7 +446,7 @@ body {
   gap: 12px;
   color: var(--muted);
   background: var(--surface-2);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   border: 1px dashed var(--border);
 }
 

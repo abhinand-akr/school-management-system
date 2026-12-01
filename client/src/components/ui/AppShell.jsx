@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Menu, X, Bell, RefreshCw, LogOut, Search, ShieldCheck } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, X, Bell, RefreshCw, LogOut, Search, ShieldCheck, Sun, Moon } from "lucide-react";
 
 export function AppShell({
   navigation = [],
@@ -15,6 +15,17 @@ export function AppShell({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [isDark, setIsDark] = useState(() => localStorage.getItem("school_theme") === "dark");
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("school_theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+      localStorage.setItem("school_theme", "light");
+    }
+  }, [isDark]);
 
   const userName = user.name || user.username || "User";
   const initials = userName
@@ -70,7 +81,7 @@ export function AppShell({
 
         <div className="sidebar-footer">
           <div className="sidebar-info-card">
-            <div style={{ fontWeight: 600, color: "#fff", marginBottom: 2 }}>Academic Year</div>
+            <div style={{ fontWeight: 600, color: "var(--sidebar-text)", marginBottom: 2 }}>Academic Year</div>
             <div>2026–2027 Active</div>
           </div>
         </div>
@@ -95,6 +106,15 @@ export function AppShell({
           </div>
 
           <div className="topbar-right">
+            <button
+              type="button"
+              className="topbar-icon-btn"
+              onClick={() => setIsDark(!isDark)}
+              title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
+            >
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
             {onRefresh && (
               <button
                 type="button"
@@ -144,7 +164,7 @@ export function AppShell({
                     zIndex: 1000,
                   }}
                 >
-                  <h4 style={{ margin: "0 0 12px 0", fontSize: 15, fontWeight: 700 }}>Notifications</h4>
+                  <h4 style={{ margin: "0 0 12px 0", fontSize: 15, fontWeight: 700, color: "var(--text)" }}>Notifications</h4>
                   {notices.length === 0 ? (
                     <p style={{ color: "var(--muted)", fontSize: 13, margin: 0 }}>No new notices.</p>
                   ) : (

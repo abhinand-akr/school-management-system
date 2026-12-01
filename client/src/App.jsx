@@ -1,18 +1,22 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import axios from "axios";
-import TeacherDashboard from "./pages/teacher/TeacherDashboard";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import StaffDashboard from "./pages/staff/StaffDashboard";
-import StudentFeesPage from "./pages/StudentFeesPage";
-import StudentCertificatesPage from "./pages/StudentCertificatesPage";
-import CertificateVerificationPage from "./pages/CertificateVerificationPage";
-import AiAssistantPage from "./pages/AiAssistantPage";
-import ParentDashboard from "./pages/ParentDashboard";
-import PrincipalDashboard from "./pages/PrincipalDashboard";
-import StudyMaterialResource from "./components/StudyMaterialResource";
+const TeacherDashboard = lazy(() => import("./pages/teacher/TeacherDashboard"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const StaffDashboard = lazy(() => import("./pages/staff/StaffDashboard"));
+const StudentFeesPage = lazy(() => import("./pages/StudentFeesPage"));
+const StudentCertificatesPage = lazy(() => import("./pages/StudentCertificatesPage"));
+const CertificateVerificationPage = lazy(() => import("./pages/CertificateVerificationPage"));
+const AiAssistantPage = lazy(() => import("./pages/AiAssistantPage"));
+const ParentDashboard = lazy(() => import("./pages/ParentDashboard"));
+const PrincipalDashboard = lazy(() => import("./pages/PrincipalDashboard"));
+const StudyMaterialResource = lazy(() => import("./components/StudyMaterialResource"));
+const DonutCard = lazy(() =>
+  import("./components/ui/DonutCard").then((module) => ({ default: module.DonutCard }))
+);
+const BarChartCard = lazy(() =>
+  import("./components/ui/BarChartCard").then((module) => ({ default: module.BarChartCard }))
+);
 import { AppShell } from "./components/ui/AppShell";
-import { DonutCard } from "./components/ui/DonutCard";
-import { BarChartCard } from "./components/ui/BarChartCard";
 import {
   LayoutDashboard,
   ClipboardList,
@@ -51,6 +55,15 @@ const TOKEN_KEY = "school_user_token";
 const REFRESH_TOKEN_KEY = "school_refresh_token";
 let refreshInFlight = null;
 const ROLE_KEY = "school_user_role";
+
+function RouteLoading() {
+  return (
+    <div className="route-loading-state">
+      <div className="loading-spinner" />
+      <strong>Loading</strong>
+    </div>
+  );
+}
 
 const navigation = [
   { label: "Dashboard", icon: LayoutDashboard },
@@ -610,8 +623,10 @@ function DashboardOverview({
           </div>
         </section>
 
-        <DonutCard title="Attendance Breakdown" data={attendanceChartData} height={220} />
-        <BarChartCard title="Subject Scores" data={examChartData} height={220} />
+        <Suspense fallback={<RouteLoading />}>
+          <DonutCard title="Attendance Breakdown" data={attendanceChartData} height={220} />
+          <BarChartCard title="Subject Scores" data={examChartData} height={220} />
+        </Suspense>
 
         <section className="content-card timetable-panel">
           <SectionHeading
@@ -913,12 +928,14 @@ function MaterialsPage({ data, token, onError }) {
                 </p>
               </div>
 
-              <StudyMaterialResource
-                material={material}
-                token={token}
-                className="primary-link-button"
-                onError={onError}
-              />
+              <Suspense fallback={<RouteLoading />}>
+                <StudyMaterialResource
+                  material={material}
+                  token={token}
+                  className="primary-link-button"
+                  onError={onError}
+                />
+              </Suspense>
             </article>
           ))}
         </div>
@@ -1219,7 +1236,7 @@ function LoginScreen({ onLogin, onVerifyOtp, loading, error }) {
   const showAuxMessage = message || actionError;
 
   return (
-    <main className="login">
+    <main className="login-screen">
       <a className="skip-link" href="#login-form">Skip to sign in</a>
       <section className="login-decoration">
         <div className="login-brand">
@@ -1585,7 +1602,11 @@ function App() {
   }
 
   if (window.location.pathname.startsWith("/verify-certificate/")) {
-    return <CertificateVerificationPage />;
+    return (
+      <Suspense fallback={<RouteLoading />}>
+        <CertificateVerificationPage />
+      </Suspense>
+    );
   }
 
   if (!token) {
@@ -1601,35 +1622,49 @@ function App() {
 
   if (userRole === "teacher") {
     return (
-      <TeacherDashboard token={token} onLogout={handleLogout} />
+      <Suspense fallback={<RouteLoading />}>
+        <TeacherDashboard token={token} onLogout={handleLogout} />
+      </Suspense>
     );
   }
 
   if (userRole === "principal") {
-    return <PrincipalDashboard token={token} onLogout={handleLogout} />;
+    return (
+      <Suspense fallback={<RouteLoading />}>
+        <PrincipalDashboard token={token} onLogout={handleLogout} />
+      </Suspense>
+    );
   }
 
   if (userRole === "parent") {
-    return <ParentDashboard token={token} onLogout={handleLogout} />;
+    return (
+      <Suspense fallback={<RouteLoading />}>
+        <ParentDashboard token={token} onLogout={handleLogout} />
+      </Suspense>
+    );
   }
 
   if (userRole === "hr" || userRole === "clerk") {
     return (
-      <StaffDashboard
-        token={token}
-        role={userRole}
-        onLogout={handleLogout}
-      />
+      <Suspense fallback={<RouteLoading />}>
+        <StaffDashboard
+          token={token}
+          role={userRole}
+          onLogout={handleLogout}
+        />
+      </Suspense>
     );
   }
 
   if (userRole === "admin") {
     return (
-      <AdminDashboard
-        token={token}
-        role={userRole}
-        onLogout={handleLogout}
-      />
+      <Suspense fallback={<RouteLoading />}>
+        <AdminDashboard
+          token={token}
+          role={userRole}
+          onLogout={handleLogout}
+        />
+      </Suspense>
     );
   }
 
@@ -1704,64 +1739,66 @@ function App() {
       onRefresh={() => loadDashboard(token)}
       portalName="Student Portal"
     >
-      {[
-        "Fees & Payments",
-        "Certificates",
-        "AI Learning Assistant",
-        "Progress Card",
-      ].includes(activeTab) ? (
-        pageContent
-      ) : loading && !dashboard ? (
-        <div className="loading-state">
-          <div className="loading-spinner" />
-          <strong>Loading your dashboard</strong>
-          <p>Retrieving your latest academic information.</p>
-        </div>
-      ) : error ? (
-        <section className="content-card error-state-card">
-          <div className="error-state-icon">
-            <RefreshCw size={24} />
+      <Suspense fallback={<RouteLoading />}>
+        {[
+          "Fees & Payments",
+          "Certificates",
+          "AI Learning Assistant",
+          "Progress Card",
+        ].includes(activeTab) ? (
+          pageContent
+        ) : loading && !dashboard ? (
+          <div className="loading-state">
+            <div className="loading-spinner" />
+            <strong>Loading your dashboard</strong>
+            <p>Retrieving your latest academic information.</p>
           </div>
+        ) : error ? (
+          <section className="content-card error-state-card">
+            <div className="error-state-icon">
+              <RefreshCw size={24} />
+            </div>
 
-          <h2>We couldn't load that data</h2>
-          <p>{error}</p>
+            <h2>We couldn't load that data</h2>
+            <p>{error}</p>
 
-          <button
-            className="primary-button"
-            type="button"
-            onClick={() => loadDashboard(token)}
-          >
-            <RefreshCw size={16} />
-            Try again
-          </button>
+            <button
+              className="primary-button"
+              type="button"
+              onClick={() => loadDashboard(token)}
+            >
+              <RefreshCw size={16} />
+              Try again
+            </button>
 
-          <button
-            className="secondary-button"
-            type="button"
-            onClick={handleLogout}
-          >
-            Sign in again
-          </button>
-        </section>
-      ) : dashboard ? (
-        pageContent
-      ) : (
-        <div className="loading-state">
-          <div className="loading-spinner" />
-          <strong>Getting things ready</strong>
-        </div>
-      )}
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={handleLogout}
+            >
+              Sign in again
+            </button>
+          </section>
+        ) : dashboard ? (
+          pageContent
+        ) : (
+          <div className="loading-state">
+            <div className="loading-spinner" />
+            <strong>Getting things ready</strong>
+          </div>
+        )}
 
-      {dashboard && !error && (
-        <footer className="app-footer">
-          <span>School Management System</span>
+        {dashboard && !error && (
+          <footer className="app-footer">
+            <span>School Management System</span>
 
-          <span>
-            <span className="footer-status-dot" />
-            Your dashboard is connected to the school API
-          </span>
-        </footer>
-      )}
+            <span>
+              <span className="footer-status-dot" />
+              Your dashboard is connected to the school API
+            </span>
+          </footer>
+        )}
+      </Suspense>
     </AppShell>
   );
 }
