@@ -10,6 +10,7 @@ export function AppShell({
   role = "Student",
   onLogout,
   onRefresh,
+  refreshDisabled = false,
   notices = [],
   portalName = "Portal",
   variant = "default",
@@ -135,6 +136,7 @@ export function AppShell({
                 className="topbar-icon-btn"
                 onClick={onRefresh}
                 title="Refresh Data"
+                disabled={refreshDisabled}
               >
                 <RefreshCw size={18} />
               </button>

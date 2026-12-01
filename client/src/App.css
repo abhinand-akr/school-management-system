@@ -1221,6 +1221,35 @@
   white-space: nowrap;
 }
 
+.next-exam-card {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.next-exam-date {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.next-exam-card strong {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.next-exam-card > span:not(.next-exam-date),
+.next-exam-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
 /* =========================================
    STUDY MATERIALS
 ========================================= */

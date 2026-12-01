@@ -20,6 +20,12 @@ import { AppShell } from "./components/ui/AppShell";
 import { EmptyState } from "./components/ui/EmptyState";
 import { StatCard } from "./components/ui/StatCard";
 import {
+  countPendingAssignments,
+  getAttendanceBreakdown,
+  getAttendanceRate,
+  groupResultsBySubject,
+} from "./utils/stats";
+import {
   LayoutDashboard,
   ClipboardList,
   CalendarDays,
@@ -409,30 +415,22 @@ function DashboardOverview({
   const attendance = data.attendance || {};
 
   const assignments = data.upcomingAssignments || [];
+  const upcomingExams = data.upcomingExams || [];
   const timetable = data.timetable || [];
   const materials = data.recentStudyMaterials || [];
   const results = data.recentExamResults || [];
-
-  const percentage = Math.max(
-    0,
-    Math.min(100, Number(attendance.percentage || 0))
+  const attendanceRate = getAttendanceRate(attendance);
+  const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  const todaysTimetable = timetable.filter(
+    (item) => String(item.dayOfWeek || "").toLowerCase() === today.toLowerCase()
   );
-  const totalClasses = attendance.totalClasses ?? 0;
-  const attendanceStatuses = [
-    { key: "present", label: "Present", value: attendance.present ?? 0 },
-    { key: "absent", label: "Absent", value: attendance.absent ?? 0 },
-    { key: "late", label: "Late", value: attendance.late ?? 0 },
-    { key: "excused", label: "Excused", value: attendance.excused ?? 0 },
-    { key: "half_day", label: "Half-day", value: attendance.half_day ?? 0 },
-  ];
 
+  const totalClasses = attendance.totalClasses ?? 0;
+  const attendanceStatuses = getAttendanceBreakdown(attendance);
   const attendanceChartData = attendanceStatuses
     .filter((status) => status.value > 0)
     .map(({ label, value }) => ({ name: label, value }));
-  const examChartData = results.map((r) => ({
-    name: r.examId?.subjectId?.name || r.examId?.title || "Exam",
-    value: Number(r.marksObtained || 0),
-  }));
+  const examChartData = groupResultsBySubject(results);
 
   return (
     <>
@@ -501,30 +499,30 @@ function DashboardOverview({
 
         <section className="stats-panel">
           <StatCardComponent
-            icon={FileText}
-            label="Upcoming Assignments"
-            value={summary.upcomingAssignments}
-            color="blue"
+            icon={UserRound}
+            label="Attendance"
+            value={`${attendanceRate}%`}
+            color="green"
           />
 
           <StatCardComponent
             icon={Clock}
             label="Pending Assignments"
-            value={summary.pendingAssignments}
+            value={summary.pendingAssignments ?? countPendingAssignments(assignments)}
             color="orange"
           />
 
           <StatCardComponent
             icon={CalendarDays}
             label="Upcoming Exams"
-            value={summary.upcomingExams}
+            value={summary.upcomingExams ?? upcomingExams.length}
             color="purple"
           />
 
           <StatCardComponent
             icon={Trophy}
             label="Published Results"
-            value={summary.publishedResults}
+            value={summary.publishedResults ?? results.length}
             color="blue"
           />
         </section>
@@ -571,7 +569,7 @@ function DashboardOverview({
               <div className="attendance-chart-summary">
                 <div>
                   <span className="attendance-chart-label">Attendance rate</span>
-                  <strong>{percentage}%</strong>
+                  <strong>{attendanceRate}%</strong>
                 </div>
                 <span className="attendance-chart-description">
                   {attendance.present ?? 0} present of {totalClasses} classes
@@ -584,11 +582,11 @@ function DashboardOverview({
                 aria-label="Attendance rate"
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-valuenow={percentage}
+                aria-valuenow={attendanceRate}
               >
                 <span
                   className="attendance-progress-fill"
-                  style={{ width: `${percentage}%` }}
+                  style={{ width: `${attendanceRate}%` }}
                 />
               </div>
 
@@ -612,20 +610,20 @@ function DashboardOverview({
 
         <Suspense fallback={<RouteLoading />}>
           <DonutCard title="Attendance Breakdown" data={attendanceChartData} height={220} />
-          <BarChartCard title="Subject Scores" data={examChartData} height={220} />
+          <BarChartCard title="Average score by subject (%)" data={examChartData} height={220} />
         </Suspense>
 
         <section className="content-card timetable-panel">
           <SectionHeading
             icon={CalendarCheck}
-            title="Class Timetable"
+            title="Today's Timetable"
             action="View full timetable"
             onAction={() => onNavigate("Timetable")}
           />
 
-          {timetable.length > 0 ? (
+          {todaysTimetable.length > 0 ? (
             <div className="timetable-list">
-              {timetable.slice(0, 3).map((item) => (
+              {todaysTimetable.slice(0, 4).map((item) => (
                 <article className="timetable-item" key={item._id}>
                   <div className="timetable-day">
                     <strong>{item.dayOfWeek}</strong>
@@ -652,8 +650,34 @@ function DashboardOverview({
           ) : (
             <EmptyState
               icon={CalendarDays}
-              title="No timetable yet"
-              description="Your class schedule will appear here when it is published."
+              title={timetable.length ? "No classes scheduled today" : "No timetable yet"}
+              description="Your published class schedule will appear here."
+            />
+          )}
+        </section>
+
+        <section className="content-card next-exam-panel">
+          <SectionHeading
+            icon={CalendarDays}
+            title="Next exam"
+            action="View all"
+            onAction={() => onNavigate("Exams & Results")}
+          />
+
+          {upcomingExams[0] ? (
+            <article className="next-exam-card">
+              <span className="next-exam-date">
+                {formatDate(upcomingExams[0].examDate)}
+              </span>
+              <strong>{upcomingExams[0].title || "Scheduled examination"}</strong>
+              <span>{upcomingExams[0].subjectId?.name || "Subject to be announced"}</span>
+              <small>{upcomingExams[0].totalMarks ?? "—"} total marks</small>
+            </article>
+          ) : (
+            <EmptyState
+              icon={CalendarDays}
+              title="No upcoming exams"
+              description="Your next scheduled exam will appear here."
             />
           )}
         </section>
@@ -1724,6 +1748,7 @@ function App() {
       role="Student"
       onLogout={handleLogout}
       onRefresh={() => loadDashboard(token)}
+      notices={dashboard?.notices || []}
       portalName="Student Portal"
       variant="student"
     >

@@ -1,18 +1,60 @@
 /* Student Certificates Page — aligned to the JSX's student-certificate-* classes. */
 .student-certificates-page {
-  --certificate-bg: #0b1020;
-  --certificate-panel: #121a2b;
-  --certificate-card: #151f33;
-  --certificate-border: #28354c;
-  --certificate-text: #eef3ff;
-  --certificate-muted: #9baac2;
-  --certificate-accent: #7c9cff;
+  --certificate-bg: var(--page);
+  --certificate-panel: var(--surface);
+  --certificate-card: var(--surface-2);
+  --certificate-border: var(--border);
+  --certificate-text: var(--text);
+  --certificate-muted: var(--muted);
+  --certificate-accent: var(--accent);
   color: var(--certificate-text);
   width: 100%;
   max-width: 1450px;
   margin: 0 auto;
   padding: 30px;
   box-sizing: border-box;
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-refresh,
+[data-theme="light"] .student-certificates-page .student-certificate-active {
+  border-color: var(--certificate-border);
+  background: var(--certificate-card);
+  color: var(--certificate-text);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-summary {
+  border-color: var(--certificate-border);
+  background: var(--gradient-surface);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-summary-icon,
+[data-theme="light"] .student-certificates-page .student-certificate-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-panel-heading,
+[data-theme="light"] .student-certificates-page .student-certificate-details {
+  border-color: var(--certificate-border);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-empty {
+  border-color: var(--certificate-border);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificate-card {
+  border-color: var(--certificate-border);
+  background: var(--surface);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificate-details > div > span {
+  color: var(--muted);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificate-details > div > strong {
+  color: var(--text);
 }
 
 .student-certificates-page *,

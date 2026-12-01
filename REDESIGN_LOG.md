@@ -77,3 +77,23 @@ All 11 phases of the School Management System v2 frontend redesign have been suc
 - The database-backed seven-role E2E suite remains unavailable because MongoDB,
   Docker, and a local database listener are unavailable.
 - Phase 3 is complete and ready for review. Stop before starting Phase 4.
+
+## Phase 4 — Student and Parent dashboards
+
+- Updated Student and Parent overview stats and charts to use the existing
+  dashboard response data. The Student dashboard now highlights attendance,
+  today's classes, and the next exam; Parent dashboard includes recent notices
+  and uses the shared responsive portal shell.
+- Improved the Parent, Student Fees, Student Certificates, and AI Assistant
+  surfaces for both saved themes. Kept existing actions and API requests.
+- No new API calls or server changes. The Student dashboard response does not
+  include notices, so no additional request was added.
+- Added focused stats utility tests: 6 passed. Client `npm run build` passed;
+  server `npm test` passed all 20 tests. Client lint remains unavailable because
+  there is no `lint` script.
+- Mocked browser smoke checks rendered all 11 Student tabs and all 8 Parent
+  tabs, checked theme switching and mobile navigation, and found no horizontal
+  overflow at the tested narrow viewport.
+- Dashboard screenshots are in `client/redesign-screenshots/phase-4/`.
+- The database-backed, all-role E2E pass remains unavailable without a local
+  database. Phase 4 is ready for review; stop before starting Phase 5.

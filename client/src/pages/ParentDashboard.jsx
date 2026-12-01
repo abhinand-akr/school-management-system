@@ -1,15 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import {
-  Users, RefreshCw, LogOut, CalendarDays, BookOpen, ClipboardList,
+  Users, RefreshCw, CalendarDays, BookOpen, ClipboardList,
   CreditCard, Award, Bell, AlertCircle, ChartNoAxesCombined,
   CheckCircle2, Wallet, ArrowUpRight
 } from "lucide-react";
 import "./ParentDashboard.css";
 import MyProfile from "../components/MyProfile";
 import StudyMaterialResource from "../components/StudyMaterialResource";
+import { AppShell } from "../components/ui/AppShell";
+import { StatCard } from "../components/ui/StatCard";
 import { DonutCard } from "../components/ui/DonutCard";
 import { BarChartCard } from "../components/ui/BarChartCard";
+import {
+  countPendingAssignments,
+  getAttendanceBreakdown,
+  getAttendanceRate,
+  getOutstandingFeeBalance,
+  groupResultsBySubject,
+} from "../utils/stats";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 const navigation = [
@@ -24,8 +33,6 @@ const navigation = [
 ];
 function money(value) { return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(value || 0)); }
 function dateLabel(value) { if (!value) return "—"; const d = new Date(value); return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }); }
-function initials(name = "Parent") { return name.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join("").toUpperCase() || "P"; }
-
 export default function ParentDashboard({ token, onLogout }) {
   const [dashboard, setDashboard] = useState({ children: [], notices: [] });
   const [selectedChildId, setSelectedChildId] = useState("");
@@ -90,33 +97,60 @@ export default function ParentDashboard({ token, onLogout }) {
 
   function renderOverview() {
     if (!child) return <Empty title="No child linked yet" description="Your parent account is active, but no student profile is linked to it. Contact the school office to link your account using your parent email." />;
-    const attData = [
-      { name: "Present", value: child.attendance?.present || 0 },
-      { name: "Absent", value: child.attendance?.absent || 0 },
-      { name: "Late", value: child.attendance?.late || 0 },
-    ].filter(x => x.value > 0);
-    const marksData = (child.results || []).map(r => ({
-      name: r.examId?.subjectId?.name || r.examId?.title || "Exam",
-      value: Number(r.marksObtained || 0)
-    }));
+    const attendanceRate = getAttendanceRate(child.attendance);
+    const feeBalance = getOutstandingFeeBalance(child);
+    const attData = getAttendanceBreakdown(child.attendance)
+      .filter((status) => status.value > 0)
+      .map(({ label, value }) => ({ name: label, value }));
+    const marksData = groupResultsBySubject(child.results);
     return <>
       <div className="parent-stats-grid">
-        <Stat icon={CalendarDays} label="Attendance" value={`${child.attendance?.percentage ?? 0}%`} meta={`${child.attendance?.present ?? 0} present records`} />
-        <Stat icon={BookOpen} label="Published results" value={child.results?.length || 0} meta="Available exam results" />
-        <Stat icon={Wallet} label="Outstanding fees" value={money(child.feeSummary?.balance)} meta="Current fee balance" />
-        <Stat icon={ClipboardList} label="Assignments" value={child.assignments?.filter((a) => a.submissionStatus === "pending").length || 0} meta="Awaiting submission" />
+        <StatCard
+          icon={CalendarDays}
+          label="Attendance"
+          value={`${attendanceRate}%`}
+          description={`${child.attendance?.present ?? 0} present records`}
+          color="accent"
+        />
+        <StatCard
+          icon={BookOpen}
+          label="Published results"
+          value={child.results?.length || 0}
+          description="Available exam results"
+          color="violet"
+        />
+        <StatCard
+          icon={Wallet}
+          label="Fees due"
+          value={money(feeBalance)}
+          description={feeBalance > 0 ? "Current fee balance" : "No outstanding balance"}
+          color={feeBalance > 0 ? "amber" : "green"}
+        />
+        <StatCard
+          icon={ClipboardList}
+          label="Pending assignments"
+          value={countPendingAssignments(child.assignments)}
+          description="Awaiting submission"
+          color="teal"
+        />
       </div>
-      <div className="parent-overview-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginTop: 20 }}>
+      <div className="parent-overview-grid">
         <DonutCard title="Child Attendance Breakdown" data={attData} height={220} />
-        <BarChartCard title="Subject Marks" data={marksData} height={220} />
+        <BarChartCard title="Marks by subject (%)" data={marksData} height={220} />
       </div>
-      <div className="parent-overview-grid" style={{ marginTop: 20 }}>
+      <div className="parent-overview-lower-grid">
         <section className="parent-panel"><PanelHeading title="Recent academic results" icon={Award} action={() => setActiveTab("Academic Progress")} />
           {child.results?.length ? child.results.slice(0, 4).map((result) => <div className="parent-list-row" key={result._id}><div><strong>{result.examId?.title || "Examination"}</strong><span>{result.examId?.subjectId?.name || "Subject"} · {dateLabel(result.examId?.examDate)}</span></div><b>{result.marksObtained}/{result.examId?.totalMarks ?? "—"}</b></div>) : <Empty title="No results published" description="Published results will appear here." />}
         </section>
-        <section className="parent-panel"><PanelHeading title="Fee summary" icon={CreditCard} action={() => setActiveTab("Fees & Payments")} />
-          {child.fees?.length ? child.fees.slice(0, 4).map((fee) => <div className="parent-list-row" key={fee._id}><div><strong>{fee.title}</strong><span>Due {dateLabel(fee.dueDate)} · {fee.status}</span></div><b>{money(Math.max(0, Number(fee.amount || 0) - Number(fee.paidAmount || 0)))}</b></div>) : <Empty title="No fee records" description="Fee assignments will appear here." />}
-        </section>
+        <div className="parent-overview-side-stack">
+          <section className="parent-panel"><PanelHeading title="Fee summary" icon={CreditCard} action={() => setActiveTab("Fees & Payments")} />
+            {child.fees?.length ? child.fees.slice(0, 4).map((fee) => <div className="parent-list-row" key={fee._id}><div><strong>{fee.title}</strong><span>Due {dateLabel(fee.dueDate)} · {fee.status}</span></div><b>{money(Math.max(0, Number(fee.amount || 0) - Number(fee.paidAmount || 0)))}</b></div>) : <Empty title="No fee records" description="Fee assignments will appear here." />}
+          </section>
+          <section className="parent-panel">
+            <PanelHeading title="Recent school notices" icon={Bell} action={() => setActiveTab("Notices")} />
+            {dashboard.notices.length ? dashboard.notices.slice(0, 3).map((item) => <article className="parent-notice-card" key={item._id}><div><span className={`notice-priority priority-${item.priority}`}>{item.priority}</span><h3>{item.title}</h3><p>{item.body}</p></div><small>{dateLabel(item.publishedAt)}</small></article>) : <Empty title="No notices yet" description="School announcements will appear here." />}
+          </section>
+        </div>
       </div>
     </>;
   }
@@ -194,27 +228,29 @@ export default function ParentDashboard({ token, onLogout }) {
 
   const currentName = "Parent";
   return (
-    <div className="parent-portal">
+    <AppShell
+      navigation={navigation}
+      activeTab={activeTab}
+      setActiveTab={setActiveTab}
+      user={{ name: currentName, academicYear: child?.academicYear }}
+      role="Parent"
+      onLogout={onLogout}
+      onRefresh={loadDashboard}
+      refreshDisabled={loading}
+      notices={dashboard.notices}
+      portalName="Parent Portal"
+      variant="student"
+    >
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <aside className="parent-sidebar">
-        <div className="parent-brand"><div className="parent-brand-icon"><Users size={23}/></div><div><strong>School Management</strong><span>Parent Portal</span></div></div>
-        <p className="parent-sidebar-label">FAMILY WORKSPACE</p>
-        <nav className="parent-nav">{navigation.map(({label, icon: Icon}) => <button type="button" key={label} className={activeTab === label ? "active" : ""} onClick={() => setActiveTab(label)}><Icon size={18}/><span>{label}</span></button>)}</nav>
-        <div className="parent-sidebar-bottom"><div className="parent-user"><span>{initials(currentName)}</span><div><strong>{currentName}</strong><small>Parent account</small></div></div><button type="button" className="parent-logout" onClick={onLogout}><LogOut size={17}/> Sign out</button></div>
-      </aside>
-      <main className="parent-workspace" id="main-content" tabIndex={-1}>
-        <header className="parent-topbar"><div><span>Parent Portal / </span><strong>{activeTab}</strong></div><div className="parent-topbar-actions"><button type="button" onClick={loadDashboard} disabled={loading}><RefreshCw size={16}/> Refresh</button><button type="button" className="mobile-signout" onClick={onLogout}><LogOut size={16}/> Sign out</button></div></header>
-        <section className="parent-main-content">
+      <div className="parent-main-content" id="main-content" tabIndex={-1}>
           <header className="parent-page-heading"><div><p className="parent-eyebrow">FAMILY AND ACADEMICS</p><h1>{activeTab === "Overview" ? "Welcome to your family dashboard" : activeTab}</h1><p>Monitor your child's learning progress, school updates, and fee information.</p></div>{dashboard.children.length > 0 && <label className="parent-child-select">Student <select value={child?._id || ""} onChange={(event) => setSelectedChildId(event.target.value)}>{dashboard.children.map((item) => <option value={item._id} key={item._id}>{item.name} · {item.className} {item.section}</option>)}</select></label>}</header>
           {error && <div className="parent-alert error"><AlertCircle size={17}/>{error}</div>}
           {notice && <div className="parent-alert success"><CheckCircle2 size={17}/>{notice}</div>}
           {loading && dashboard.children.length === 0 ? <div className="parent-loading"><RefreshCw size={21}/>Loading family records…</div> : activeTab === "Overview" ? renderOverview() : activeTab === "Academic Progress" ? renderProgress() : activeTab === "Fees & Payments" ? renderFees() : activeTab === "Timetable" ? renderTimetable() : activeTab === "Assignments" ? renderAssignments() : activeTab === "Study Materials" ? renderStudyMaterials() : activeTab === "My Profile" ? <section className="parent-panel"><MyProfile token={token}/></section> : renderNotices()}
-        </section>
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }
 
-function Stat({ icon: Icon, label, value, meta }) { return <article className="parent-stat"><span><Icon size={19}/></span><p>{label}</p><strong>{value}</strong><small>{meta}</small></article>; }
 function PanelHeading({ title, icon: Icon, action }) { return <div className="parent-panel-heading"><h2><Icon size={20}/>{title}</h2>{action && <button type="button" onClick={action}>View all <ArrowUpRight size={15}/></button>}</div>; }
 function Empty({ title, description }) { return <div className="parent-empty"><Users size={26}/><strong>{title}</strong><p>{description}</p></div>; }

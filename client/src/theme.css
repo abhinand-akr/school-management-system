@@ -517,6 +517,13 @@ button, .btn, .primary-button, .secondary-button, .login-submit, .teacher-grade-
   line-height: 1.1;
 }
 
+.ui-stat-card-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
 .ui-stat-card-trend {
   display: flex;
   align-items: center;
@@ -1055,4 +1062,152 @@ button, .btn, .primary-button, .secondary-button, .login-submit, .teacher-grade-
 
 .app-shell-redesigned .sidebar-overlay {
   border-radius: 0 !important;
+}
+
+[data-theme="dark"] .student-fees-page {
+  --sf-primary: var(--accent);
+  --sf-primary-dark: var(--accent-strong);
+  --sf-text: var(--text);
+  --sf-muted: var(--muted);
+  --sf-border: var(--border);
+  --sf-surface: var(--surface);
+  --sf-background: var(--surface-2);
+  --sf-green: var(--green);
+  --sf-orange: var(--amber);
+}
+
+[data-theme="dark"] .student-fees-page .student-fees-card,
+[data-theme="dark"] .student-fees-page .student-fees-receipt-modal,
+[data-theme="dark"] .student-fees-page .student-fees-receipt-number,
+[data-theme="dark"] .student-fees-page .student-fees-receipt-notes,
+[data-theme="dark"] .student-fees-page .student-fees-no-payments {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+[data-theme="dark"] .student-fees-page .student-fees-amount-grid,
+[data-theme="dark"] .student-fees-page .student-fees-payment,
+[data-theme="dark"] .student-fees-page .student-fees-receipt-row,
+[data-theme="dark"] .student-fees-page .student-fees-receipt-divider {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .student-fees-page .student-fees-button-secondary,
+[data-theme="dark"] .student-fees-page .student-fees-receipt-button {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+[data-theme="dark"] .student-fees-page .student-fees-progress-track {
+  background: var(--border);
+}
+
+[data-theme="dark"] .student-fees-page .student-fees-payment-icon {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+[data-theme="dark"] .student-fees-page .student-fees-receipt-total {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+[data-theme="dark"] .student-fees-page .student-fees-receipt-total span,
+[data-theme="dark"] .student-fees-page .student-fees-receipt-total strong {
+  color: var(--green);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-alert {
+  color: var(--text);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+[data-theme="light"] .student-certificates-page .student-certificates-summary-note {
+  color: var(--muted);
+}
+
+[data-theme="light"] .student-certificates-page .student-certificate-type {
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+}
+
+[data-theme="light"] .student-certificates-page .student-certificate-details > div:first-child strong {
+  color: var(--accent);
+}
+
+[data-theme="light"] .ai-assistant-page {
+  --ai-bg: var(--surface-2);
+  --ai-panel: var(--surface);
+  --ai-card: var(--surface-2);
+  --ai-border: var(--border);
+  --ai-text: var(--text);
+  --ai-muted: var(--muted);
+  --ai-accent: var(--accent);
+}
+
+[data-theme="light"] .ai-assistant-page .ai-assistant-heading-icon,
+[data-theme="light"] .ai-assistant-page .ai-message-avatar {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+[data-theme="light"] .ai-assistant-page .ai-clear-button,
+[data-theme="light"] .ai-assistant-page .ai-suggestions button {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme="light"] .ai-assistant-page .ai-assistant-disclaimer {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+[data-theme="light"] .ai-assistant-page .ai-message-content > span {
+  color: var(--muted);
+}
+
+[data-theme="light"] .ai-assistant-page .ai-message-content p {
+  color: var(--text);
+}
+
+[data-theme="light"] .ai-assistant-page .ai-composer {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+[data-theme="light"] .ai-assistant-page .ai-composer textarea {
+  color: var(--text);
+}
+
+[data-theme="light"] .ai-assistant-page .ai-composer textarea::placeholder {
+  color: var(--muted);
+}
+
+@media (max-width: 430px) {
+  .app-shell-redesigned .stats-panel .ui-stat-card {
+    flex-direction: column;
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .app-shell-redesigned .stats-panel .ui-stat-card-label,
+  .app-shell-redesigned .stats-panel .ui-stat-card-value {
+    overflow-wrap: anywhere;
+  }
 }

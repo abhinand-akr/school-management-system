@@ -1,6 +1,6 @@
 import { TrendingUp } from "lucide-react";
 
-export function StatCard({ icon: Icon, label, value, trend, trendType = "positive", color = "accent", className = "" }) {
+export function StatCard({ icon: Icon, label, value, description, trend, trendType = "positive", color = "accent", className = "" }) {
   const colorMap = {
     accent: { bg: "var(--accent-soft)", text: "var(--accent)" },
     green: { bg: "var(--green-soft)", text: "var(--green)" },
@@ -23,6 +23,7 @@ export function StatCard({ icon: Icon, label, value, trend, trendType = "positiv
       <div className="ui-stat-card-content">
         <p className="ui-stat-card-label">{label}</p>
         <p className="ui-stat-card-value">{value ?? 0}</p>
+        {description && <p className="ui-stat-card-description">{description}</p>}
         {trend && (
           <div className={`ui-stat-card-trend ${trendType}`}>
             <TrendingUp size={14} />
