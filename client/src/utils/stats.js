@@ -139,3 +139,35 @@ export function getOutstandingFeeBalance(child = {}) {
     );
   }, 0);
 }
+
+export function groupSubmissionsByAssignment(submissions = []) {
+  if (!Array.isArray(submissions)) return [];
+
+  const assignments = new Map();
+  for (const submission of submissions) {
+    const assignment = submission?.assignmentId;
+    const assignmentId =
+      typeof assignment === "object" ? assignment?._id : assignment;
+    const key = String(assignmentId || assignment?.title || "unknown");
+    const current = assignments.get(key) || {
+      name: assignment?.title || "Assignment",
+      value: 0,
+    };
+    current.value += 1;
+    assignments.set(key, current);
+  }
+
+  return Array.from(assignments.values());
+}
+
+export function groupSubjectsByClass(subjects = []) {
+  if (!Array.isArray(subjects)) return [];
+
+  const classes = new Map();
+  for (const subject of subjects) {
+    const name = subject?.className || "Unknown class";
+    classes.set(name, (classes.get(name) || 0) + 1);
+  }
+
+  return Array.from(classes, ([name, value]) => ({ name, value }));
+}

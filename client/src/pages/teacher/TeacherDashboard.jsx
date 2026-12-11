@@ -33,6 +33,11 @@ import StudyMaterialsManager from "../../components/StudyMaterialsManager";
 import { AppShell } from "../../components/ui/AppShell";
 import { BarChartCard } from "../../components/ui/BarChartCard";
 import { DonutCard } from "../../components/ui/DonutCard";
+import { StatCard } from "../../components/ui/StatCard";
+import {
+  groupSubmissionsByAssignment,
+  groupSubjectsByClass,
+} from "../../utils/stats";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
@@ -145,19 +150,6 @@ function EmptyState({ title, description }) {
       <strong>{title}</strong>
       <p>{description}</p>
     </div>
-  );
-}
-
-function StatCard({ icon: Icon, label, value, color }) {
-  return (
-    <article className={`teacher-stat-card teacher-stat-${color}`}>
-      <div className="teacher-stat-icon">
-        <Icon size={20} />
-      </div>
-
-      <span>{label}</span>
-      <strong>{value ?? 0}</strong>
-    </article>
   );
 }
 
@@ -1907,8 +1899,8 @@ function TeacherDashboard({ token, onLogout }) {
       <>
         <div className="teacher-page-heading">
           <div>
-            <p className="teacher-eyebrow">TEACHER PORTAL</p>
-            <h1>Welcome back, {profile.name || "Teacher"}!</h1>
+              <p className="teacher-eyebrow">TEACHER PORTAL</p>
+              <h1>Welcome back, {profile.name || "Teacher"}</h1>
             <p>
               Here's an overview of your classes and teaching activities.
             </p>
@@ -1932,44 +1924,43 @@ function TeacherDashboard({ token, onLogout }) {
             icon={BookOpen}
             label="Assigned Subjects"
             value={summary.assignedSubjects}
-            color="blue"
+            description="Active subjects"
+            color="accent"
           />
 
           <StatCard
             icon={Users}
             label="Assigned Students"
             value={summary.assignedStudents}
-            color="blue"
+            description="Across your sections"
+            color="teal"
           />
 
           <StatCard
             icon={ClipboardList}
             label="Assignments"
             value={summary.assignments}
-            color="purple"
+            description="Currently assigned"
+            color="violet"
           />
 
           <StatCard
             icon={Clock}
             label="Pending Submissions"
             value={summary.pendingSubmissions}
-            color="orange"
+            description="Awaiting review"
+            color="amber"
           />
         </div>
 
         {(() => {
-          const assignmentChartData = assignments.map((a) => ({
-            name: (a.title || "Assignment").slice(0, 12),
-            value: Number(a.totalMarks || 100),
-          }));
-          const subjectChartData = assignedSubjects.map((s) => ({
-            name: s.name,
-            value: 1,
-          }));
+          const submissionChartData =
+            groupSubmissionsByAssignment(pendingSubmissions);
+          const subjectChartData = groupSubjectsByClass(assignedSubjects);
           return (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
-              <BarChartCard title="Assignments & Marks" data={assignmentChartData} height={220} />
-              <DonutCard title="Assigned Subjects" data={subjectChartData} height={220} />
+            <div className="teacher-dashboard-charts">
+              <BarChartCard title="Pending submissions by assignment" data={submissionChartData} height={220} />
+              <DonutCard title="Subjects by class" data={subjectChartData} height={220} />
             </div>
           );
         })()}
@@ -3413,8 +3404,10 @@ function TeacherDashboard({ token, onLogout }) {
         loadDashboard();
         loadExams();
       }}
+      refreshDisabled={loading || examsLoading}
       notices={dashboard?.notices || []}
       portalName="Teacher Portal"
+      variant="student"
     >
       {notice && (
         <div

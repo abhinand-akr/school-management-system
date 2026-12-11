@@ -1311,6 +1311,141 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.app-shell-redesigned .teacher-page-container {
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-page-heading {
+  margin-bottom: 24px;
+}
+
+.app-shell-redesigned .teacher-page-heading h1 {
+  color: var(--text);
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  letter-spacing: -0.06em;
+}
+
+.app-shell-redesigned .teacher-page-heading p:not(.teacher-eyebrow) {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.app-shell-redesigned .teacher-eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.app-shell-redesigned .teacher-stats-grid {
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.app-shell-redesigned .teacher-stats-grid .ui-stat-card {
+  min-height: 132px;
+}
+
+.teacher-dashboard-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.app-shell-redesigned .teacher-panel {
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.app-shell-redesigned .teacher-panel-heading h2,
+.app-shell-redesigned .teacher-subject-card strong,
+.app-shell-redesigned .teacher-timetable-row strong,
+.app-shell-redesigned .teacher-exam-row strong,
+.app-shell-redesigned .teacher-assignment-row strong,
+.app-shell-redesigned .teacher-table td:first-child strong,
+.app-shell-redesigned .teacher-section-label {
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-panel-heading p,
+.app-shell-redesigned .teacher-subject-card span,
+.app-shell-redesigned .teacher-subject-card small,
+.app-shell-redesigned .teacher-timetable-row span,
+.app-shell-redesigned .teacher-exam-row span,
+.app-shell-redesigned .teacher-assignment-row span,
+.app-shell-redesigned .teacher-assignment-row small,
+.app-shell-redesigned .teacher-table td,
+.app-shell-redesigned .teacher-table td:first-child span {
+  color: var(--muted);
+}
+
+.app-shell-redesigned .teacher-subject-card,
+.app-shell-redesigned .teacher-timetable-row,
+.app-shell-redesigned .teacher-exam-row,
+.app-shell-redesigned .teacher-assignment-row,
+.app-shell-redesigned .teacher-answer-box {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.app-shell-redesigned .teacher-submission-assignment,
+.app-shell-redesigned .teacher-table th {
+  background: var(--surface-2);
+}
+
+.app-shell-redesigned .teacher-submission-assignment strong,
+.app-shell-redesigned .teacher-submission-student strong,
+.app-shell-redesigned .teacher-answer-box p {
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-form-group label {
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-form-group input,
+.app-shell-redesigned .teacher-form-group select,
+.app-shell-redesigned .teacher-form-group textarea,
+.app-shell-redesigned .teacher-attendance-toolbar select,
+.app-shell-redesigned .teacher-attendance-toolbar input {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-refresh-button,
+.app-shell-redesigned .teacher-secondary-button {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-empty-state strong {
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-empty-state p,
+.app-shell-redesigned .teacher-footer {
+  color: var(--muted);
+}
+
+.teacher-loading,
+.teacher-error-screen {
+  background: var(--page);
+  color: var(--text);
+}
+
+.teacher-error-screen p {
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .teacher-dashboard-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* =========================================
    TEACHER ATTENDANCE PAGE
 ========================================= */
@@ -2250,4 +2385,105 @@
   .teacher-regularization-card-header {
     align-items: flex-start;
   }
+}
+
+.app-shell-redesigned {
+  --teacher-text: var(--text);
+  --teacher-muted: var(--muted);
+  --teacher-border: var(--border);
+  --teacher-card-bg: var(--surface);
+  --teacher-page: var(--page);
+  --ui-surface-raised: var(--surface-2);
+}
+
+.app-shell-redesigned .teacher-attendance-class-info,
+.app-shell-redesigned .teacher-attendance-stats > div,
+.app-shell-redesigned .teacher-attendance-table-wrapper,
+.app-shell-redesigned .teacher-exam-score-summary,
+.app-shell-redesigned .teacher-exam-mark-summary > div,
+.app-shell-redesigned .teacher-leave-card,
+.app-shell-redesigned .teacher-regularization-card {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.app-shell-redesigned .teacher-attendance-class-info strong,
+.app-shell-redesigned .teacher-attendance-table td strong,
+.app-shell-redesigned .teacher-exam-score-summary strong,
+.app-shell-redesigned .teacher-exam-mark-summary strong,
+.app-shell-redesigned .teacher-leave-card,
+.app-shell-redesigned .teacher-leave-card h3,
+.app-shell-redesigned .teacher-leave-reason,
+.app-shell-redesigned .teacher-leave-review,
+.app-shell-redesigned .teacher-regularization-card,
+.app-shell-redesigned .teacher-regularization-card h3,
+.app-shell-redesigned .teacher-regularization-details dd,
+.app-shell-redesigned .teacher-regularization-reason,
+.app-shell-redesigned .teacher-regularization-review {
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-attendance-class-info span,
+.app-shell-redesigned .teacher-attendance-stats span,
+.app-shell-redesigned .teacher-attendance-actions p,
+.app-shell-redesigned .teacher-attendance-table td span,
+.app-shell-redesigned .teacher-attendance-submit-row > span,
+.app-shell-redesigned .teacher-exam-score-summary span,
+.app-shell-redesigned .teacher-exam-score-summary small,
+.app-shell-redesigned .teacher-exam-mark-summary span,
+.app-shell-redesigned .teacher-regularization-details dt {
+  color: var(--muted);
+}
+
+.app-shell-redesigned .teacher-attendance-table th,
+.app-shell-redesigned .teacher-exam-form-grid input,
+.app-shell-redesigned .teacher-exam-form-grid select,
+.app-shell-redesigned .teacher-exam-mark-input,
+.app-shell-redesigned .teacher-exam-remarks-input,
+.app-shell-redesigned .teacher-attendance-status,
+.app-shell-redesigned .teacher-attendance-remarks {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.app-shell-redesigned .teacher-attendance-table th,
+.app-shell-redesigned .teacher-attendance-table td {
+  border-color: var(--border);
+}
+
+.app-shell-redesigned .teacher-exam-permission-note {
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.app-shell-redesigned .teacher-exam-published,
+.app-shell-redesigned .teacher-exam-pass,
+.app-shell-redesigned .teacher-leave-status.status-approved,
+.app-shell-redesigned .teacher-regularization-status.status-approved {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.app-shell-redesigned .teacher-exam-unpublished,
+.app-shell-redesigned .teacher-exam-pending,
+.app-shell-redesigned .teacher-leave-status.status-pending,
+.app-shell-redesigned .teacher-regularization-status.status-pending {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.app-shell-redesigned .teacher-exam-fail,
+.app-shell-redesigned .teacher-leave-status.status-rejected,
+.app-shell-redesigned .teacher-regularization-status.status-rejected {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.app-shell-redesigned .teacher-exam-form-actions,
+.app-shell-redesigned .teacher-exam-save-row,
+.app-shell-redesigned .teacher-attendance-submit-row,
+.app-shell-redesigned .teacher-regularization-details {
+  border-color: var(--border);
 }

@@ -4,3 +4,10 @@
 **/.env.*
 !**/.env.example
 *.log
+
+node_modules/
+.env
+.env.local
+dist/
+build/
+uploads/

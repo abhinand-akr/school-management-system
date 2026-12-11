@@ -5,7 +5,9 @@ import {
   getAttendanceBreakdown,
   getAttendanceRate,
   getOutstandingFeeBalance,
+  groupSubmissionsByAssignment,
   groupResultsBySubject,
+  groupSubjectsByClass,
 } from "./stats.js";
 
 test("attendance rate prefers the reported value and clamps it to a valid range", () => {
@@ -80,4 +82,38 @@ test("outstanding fees use the summary or derive the remaining balances", () => 
     }),
     75
   );
+});
+
+test("pending submissions are grouped by their assignment", () => {
+  assert.deepEqual(
+    groupSubmissionsByAssignment([
+      { assignmentId: { _id: "a1", title: "Fractions" } },
+      { assignmentId: { _id: "a1", title: "Fractions" } },
+      { assignmentId: { _id: "a2", title: "Reading" } },
+      { assignmentId: "a3" },
+    ]),
+    [
+      { name: "Fractions", value: 2 },
+      { name: "Reading", value: 1 },
+      { name: "Assignment", value: 1 },
+    ]
+  );
+  assert.deepEqual(groupSubmissionsByAssignment(null), []);
+});
+
+test("subjects are grouped by class", () => {
+  assert.deepEqual(
+    groupSubjectsByClass([
+      { className: "Class 7" },
+      { className: "Class 7" },
+      { className: "Class 8" },
+      {},
+    ]),
+    [
+      { name: "Class 7", value: 2 },
+      { name: "Class 8", value: 1 },
+      { name: "Unknown class", value: 1 },
+    ]
+  );
+  assert.deepEqual(groupSubjectsByClass(null), []);
 });
